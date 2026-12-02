@@ -1,7 +1,8 @@
 // hooks/useMusicPlayer.ts
-import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
-import { Howl } from 'howler';
-import { Track } from './types';
+
+import { Howl } from "howler";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Track } from "./types";
 
 export function useMusicPlayer({
   tracks,
@@ -26,12 +27,12 @@ export function useMusicPlayer({
     return duration > 0 ? Math.round((progress / duration) * 100) : 0;
   }, [progress]);
 
-  const clearProgressInterval = () => {
+  const clearProgressInterval = useCallback(() => {
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
       intervalRef.current = null;
     }
-  };
+  }, []);
 
   const startProgressTracking = () => {
     clearProgressInterval();
@@ -64,7 +65,7 @@ export function useMusicPlayer({
     const sound = new Howl({
       src: [tracks[index].src],
       html5: true,
-      loop: loop,
+      loop,
       onend: () => handleAutoNext((index + 1) % tracks.length),
     });
 
@@ -97,7 +98,7 @@ export function useMusicPlayer({
       clearProgressInterval();
       setProgress(0);
     }
-  }, []);
+  }, [clearProgressInterval]);
 
   const seek = (time: number) => {
     if (soundRef.current) {
@@ -136,11 +137,12 @@ export function useMusicPlayer({
     }
   };
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       stop();
-    };
-  }, [stop]);
+    },
+    [stop]
+  );
 
   return {
     currentTrack,

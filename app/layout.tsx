@@ -1,31 +1,31 @@
-import type { Metadata } from 'next';
-import { Inter as FontSans } from 'next/font/google';
-import localFont from 'next/font/local';
-import './globals.css';
-import './styles/post.css';
-import { ThemeProvider } from 'next-themes';
-import { cn } from '@/utils/cn';
-import { Provider as TooltipProvider } from '@/components/ui/tooltip';
-import { NotificationProvider } from '@/components/ui/notification-provider';
-import Header from '@/components/header';
-import Footer from '@/components/footer';
+import type { Metadata } from "next";
+import { Inter as FontSans } from "next/font/google";
+import localFont from "next/font/local";
+import "./globals.css";
+import "./styles/post.css";
+import { ThemeProvider } from "next-themes";
+import Footer from "@/components/footer";
+import Header from "@/components/header";
+import { NotificationProvider } from "@/components/ui/notification-provider";
+import { Provider as TooltipProvider } from "@/components/ui/tooltip";
+import { cn } from "@/utils/cn";
 
 const inter = FontSans({
-  subsets: ['latin'],
-  variable: '--font-sans',
+  subsets: ["latin"],
+  variable: "--font-sans",
 });
 
 const geistMono = localFont({
-  src: './fonts/GeistMono[wght].woff2',
-  variable: '--font-geist-mono',
-  weight: '100 900',
+  src: "./fonts/GeistMono[wght].woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {
-  title: 'Zen1 | Experience of Life',
-  description: '...',
+  title: "Zen1 | Experience of Life",
+  description: "...",
   icons: {
-    icon: '/images/logo.svg',
+    icon: "/images/logo.svg",
   },
 };
 
@@ -36,16 +36,16 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang='en'
+      className={cn(inter.variable, geistMono.variable, "antialiased")}
+      lang="en"
       suppressHydrationWarning
-      className={cn(inter.variable, geistMono.variable, 'antialiased')}
     >
-      <body className='bg-white p-[8px] sm:p-[6px]'>
-        <ThemeProvider attribute='class'>
+      <body className="bg-white p-[8px] sm:p-[6px]">
+        <ThemeProvider attribute="class">
           <TooltipProvider>
-            <div className='flex min-h-screen flex-col'>
+            <div className="flex min-h-screen flex-col">
               <Header />
-              <main className='flex flex-1 flex-col'>{children}</main>
+              <main className="flex flex-1 flex-col">{children}</main>
               <Footer />
             </div>
           </TooltipProvider>

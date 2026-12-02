@@ -1,6 +1,6 @@
 // AlignUI useTabObserver v0.0.0
 
-import * as React from 'react';
+import * as React from "react";
 
 interface TabObserverOptions {
   onActiveTabChange?: (index: number, element: HTMLElement) => void;
@@ -19,7 +19,7 @@ export function useTabObserver({ onActiveTabChange }: TabObserverOptions = {}) {
     if (listRef.current) {
       const tabs = listRef.current.querySelectorAll('[role="tab"]');
       tabs.forEach((el, i) => {
-        if (el.getAttribute('data-state') === 'active') {
+        if (el.getAttribute("data-state") === "active") {
           onActiveTabChangeRef.current?.(i, el as HTMLElement);
         }
       });
@@ -47,7 +47,7 @@ export function useTabObserver({ onActiveTabChange }: TabObserverOptions = {}) {
       resizeObserver.disconnect();
       mutationObserver.disconnect();
     };
-  }, []);
+  }, [handleUpdate]);
 
   return { mounted, listRef };
 }

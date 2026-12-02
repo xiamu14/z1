@@ -1,76 +1,77 @@
 // AlignUI Pagination v0.0.0
 
-import * as React from 'react';
-import { tv, type VariantProps } from '@/utils/tv';
-import type { PolymorphicComponentProps } from '@/utils/polymorphic';
-import { recursiveCloneChildren } from '@/utils/recursive-clone-children';
-import { cn } from '@/utils/cn';
-import { Slot } from '@radix-ui/react-slot';
+import { Slot } from "@radix-ui/react-slot";
+import * as React from "react";
+import { cn } from "@/utils/cn";
+import type { PolymorphicComponentProps } from "@/utils/polymorphic";
+import { recursiveCloneChildren } from "@/utils/recursive-clone-children";
+import type { VariantProps } from "@/utils/tv";
+import { tv } from "@/utils/tv";
 
-const PAGINATION_ROOT_NAME = 'PaginationRoot';
-const PAGINATION_ITEM_NAME = 'PaginationItem';
-const PAGINATION_NAV_BUTTON_NAME = 'PaginationNavButton';
-const PAGINATION_NAV_ICON_NAME = 'PaginationNavIcon';
+const PAGINATION_ROOT_NAME = "PaginationRoot";
+const PAGINATION_ITEM_NAME = "PaginationItem";
+const PAGINATION_NAV_BUTTON_NAME = "PaginationNavButton";
+const PAGINATION_NAV_ICON_NAME = "PaginationNavIcon";
 
 const paginationVariants = tv({
   slots: {
-    root: 'flex flex-wrap items-center justify-center',
-    item: 'flex items-center justify-center text-center text-label-sm text-text-sub-600 transition duration-200 ease-out',
+    root: "flex flex-wrap items-center justify-center",
+    item: "text-label-sm text-text-sub-600 flex items-center justify-center text-center transition duration-200 ease-out",
     navButton:
-      'flex items-center justify-center text-text-sub-600 transition duration-200 ease-out',
-    navIcon: 'size-5',
+      "text-text-sub-600 flex items-center justify-center transition duration-200 ease-out",
+    navIcon: "size-5",
   },
   variants: {
     variant: {
       basic: {
-        root: 'gap-2',
+        root: "gap-2",
         item: [
           // base
-          'h-8 min-w-8 rounded-lg px-1.5 ring-1 ring-inset ring-stroke-soft-200',
+          "ring-stroke-soft-200 h-8 min-w-8 rounded-lg px-1.5 ring-1 ring-inset",
           // hover
-          'hover:bg-bg-weak-50 hover:ring-transparent',
+          "hover:bg-bg-weak-50 hover:ring-transparent",
         ],
         navButton: [
           // base
-          'size-8 rounded-lg',
+          "size-8 rounded-lg",
           // hover
-          'hover:bg-bg-weak-50',
+          "hover:bg-bg-weak-50",
         ],
       },
       rounded: {
-        root: 'gap-2',
+        root: "gap-2",
         item: [
           // base
-          'h-8 min-w-8 rounded-full px-1.5 ring-1 ring-inset ring-stroke-soft-200',
+          "ring-stroke-soft-200 h-8 min-w-8 rounded-full px-1.5 ring-1 ring-inset",
           // hover
-          'hover:bg-bg-weak-50 hover:ring-transparent',
+          "hover:bg-bg-weak-50 hover:ring-transparent",
         ],
         navButton: [
           // base
-          'size-8 rounded-full',
+          "size-8 rounded-full",
           // hover
-          'hover:bg-bg-weak-50',
+          "hover:bg-bg-weak-50",
         ],
       },
       group: {
-        root: 'divide-x divide-stroke-soft-200 overflow-hidden rounded-lg border border-stroke-soft-200',
+        root: "divide-stroke-soft-200 border-stroke-soft-200 divide-x overflow-hidden rounded-lg border",
         item: [
           // base
-          'h-8 min-w-10 px-1.5',
+          "h-8 min-w-10 px-1.5",
           // hover
-          'hover:bg-bg-weak-50',
+          "hover:bg-bg-weak-50",
         ],
         navButton: [
           // base
-          'h-8 w-10 px-1.5',
+          "h-8 w-10 px-1.5",
           // hover
-          'hover:bg-bg-weak-50',
+          "hover:bg-bg-weak-50",
         ],
       },
     },
   },
   defaultVariants: {
-    variant: 'basic',
+    variant: "basic",
   },
 });
 
@@ -89,7 +90,7 @@ function PaginationRoot({
   ...rest
 }: PaginationRootProps) {
   const uniqueId = React.useId();
-  const Component = asChild ? Slot : 'div';
+  const Component = asChild ? Slot : "div";
   const { root } = paginationVariants({ variant });
 
   const sharedProps: PaginationSharedProps = {
@@ -105,7 +106,7 @@ function PaginationRoot({
       PAGINATION_NAV_ICON_NAME,
     ],
     uniqueId,
-    asChild,
+    asChild
   );
 
   return (
@@ -125,23 +126,23 @@ type PaginationItemProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
 const PaginationItem = React.forwardRef<HTMLButtonElement, PaginationItemProps>(
   (
     { asChild, children, className, variant, current, ...rest },
-    forwardedRef,
+    forwardedRef
   ) => {
-    const Component = asChild ? Slot : 'button';
+    const Component = asChild ? Slot : "button";
     const { item } = paginationVariants({ variant });
 
     return (
       <Component
-        ref={forwardedRef}
         className={cn(item({ class: className }), {
-          'text-text-strong-950': current,
+          "text-text-strong-950": current,
         })}
+        ref={forwardedRef}
         {...rest}
       >
         {children}
       </Component>
     );
-  },
+  }
 );
 PaginationItem.displayName = PAGINATION_ITEM_NAME;
 
@@ -154,13 +155,13 @@ const PaginationNavButton = React.forwardRef<
   HTMLButtonElement,
   PaginationNavButtonProps
 >(({ asChild, children, className, variant, ...rest }, forwardedRef) => {
-  const Component = asChild ? Slot : 'button';
+  const Component = asChild ? Slot : "button";
   const { navButton } = paginationVariants({ variant });
 
   return (
     <Component
-      ref={forwardedRef}
       className={navButton({ class: className })}
+      ref={forwardedRef}
       {...rest}
     >
       {children}
@@ -175,7 +176,7 @@ function PaginationNavIcon<T extends React.ElementType>({
   as,
   ...rest
 }: PolymorphicComponentProps<T, PaginationSharedProps>) {
-  const Component = as || 'div';
+  const Component = as || "div";
   const { navIcon } = paginationVariants({ variant });
 
   return <Component className={navIcon({ class: className })} {...rest} />;
@@ -183,8 +184,8 @@ function PaginationNavIcon<T extends React.ElementType>({
 PaginationNavIcon.displayName = PAGINATION_NAV_ICON_NAME;
 
 export {
-  PaginationRoot as Root,
   PaginationItem as Item,
   PaginationNavButton as NavButton,
   PaginationNavIcon as NavIcon,
+  PaginationRoot as Root,
 };

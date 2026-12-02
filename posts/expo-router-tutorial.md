@@ -4,8 +4,6 @@ description: 学习 expo-router, 基于文件构建应用的路由
 cover: https://images.unsplash.com/photo-1667372335936-3dc4ff716017?q=80&w=2232&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 ---
 
-## expo-router 概念
-
 在 项目目录 app 下的文件都与路由有关，`_layout.tsx` 、 `index.tsx` , 和`(tabs)`等
 
 ### app/\_layout.tsx

@@ -1,7 +1,7 @@
 // types.ts
-export type Track = {
-  id: string;
-  title: string;
-  src: string;
+export interface Track {
   cover: string;
-};
+  id: string;
+  src: string;
+  title: string;
+}

@@ -1,29 +1,31 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import {
-  ColorArea as AriaColorArea,
+import * as React from "react";
+import type {
   ColorAreaProps as AriaColorAreaProps,
-  ColorField as AriaColorField,
-  ColorPicker as AriaColorPicker,
-  ColorSlider as AriaColorSlider,
   ColorSliderProps as AriaColorSliderProps,
-  ColorSwatch as AriaColorSwatch,
-  ColorSwatchPicker as AriaColorSwatchPicker,
-  ColorSwatchPickerItem as AriaColorSwatchPickerItem,
   ColorSwatchPickerItemProps as AriaColorSwatchPickerItemProps,
   ColorSwatchPickerProps as AriaColorSwatchPickerProps,
   ColorSwatchProps as AriaColorSwatchProps,
-  ColorThumb as AriaColorThumb,
   ColorThumbProps as AriaColorThumbProps,
-  SliderTrack as AriaSliderTrack,
   SliderTrackProps as AriaSliderTrackProps,
+} from "react-aria-components";
+import {
+  ColorArea as AriaColorArea,
+  ColorField as AriaColorField,
+  ColorPicker as AriaColorPicker,
+  ColorSlider as AriaColorSlider,
+  ColorSwatch as AriaColorSwatch,
+  ColorSwatchPicker as AriaColorSwatchPicker,
+  ColorSwatchPickerItem as AriaColorSwatchPickerItem,
+  ColorThumb as AriaColorThumb,
+  SliderTrack as AriaSliderTrack,
   ColorPickerStateContext,
   composeRenderProps,
   parseColor,
-} from 'react-aria-components';
+} from "react-aria-components";
 
-import { cn } from '@/utils/cn';
+import { cn } from "@/utils/cn";
 
 const ColorField = AriaColorField;
 const ColorPicker = AriaColorPicker;
@@ -31,8 +33,8 @@ const ColorPicker = AriaColorPicker;
 function ColorSlider({ className, ...props }: AriaColorSliderProps) {
   return (
     <AriaColorSlider
-      className={composeRenderProps(className, (className) =>
-        cn('py-1', className),
+      className={composeRenderProps(className, (renderClassName) =>
+        cn("py-1", renderClassName)
       )}
       {...props}
     />
@@ -42,8 +44,8 @@ function ColorSlider({ className, ...props }: AriaColorSliderProps) {
 function ColorArea({ className, ...props }: AriaColorAreaProps) {
   return (
     <AriaColorArea
-      className={composeRenderProps(className, (className) =>
-        cn('h-[232px] w-full rounded-lg', className),
+      className={composeRenderProps(className, (renderClassName) =>
+        cn("h-[232px] w-full rounded-lg", renderClassName)
       )}
       {...props}
     />
@@ -51,19 +53,24 @@ function ColorArea({ className, ...props }: AriaColorAreaProps) {
 }
 
 function SliderTrack({ className, style, ...props }: AriaSliderTrackProps) {
+  const trackStyle = React.useCallback(
+    ({ defaultStyle }: { defaultStyle: React.CSSProperties }) => ({
+      ...style,
+      background: `${defaultStyle.background},
+        repeating-conic-gradient(
+          #fff 0 90deg,
+          rgba(0,0,0,.3) 0 180deg) 
+        0% -25%/6px 6px`,
+    }),
+    [style]
+  );
+
   return (
     <AriaSliderTrack
-      className={composeRenderProps(className, (className) =>
-        cn('h-2 w-full rounded-full', className),
+      className={composeRenderProps(className, (renderClassName) =>
+        cn("h-2 w-full rounded-full", renderClassName)
       )}
-      style={({ defaultStyle }) => ({
-        ...style,
-        background: `${defaultStyle.background},
-          repeating-conic-gradient(
-            #fff 0 90deg,
-            rgba(0,0,0,.3) 0 180deg) 
-          0% -25%/6px 6px`,
-      })}
+      style={trackStyle}
       {...props}
     />
   );
@@ -72,8 +79,11 @@ function SliderTrack({ className, style, ...props }: AriaSliderTrackProps) {
 function ColorThumb({ className, ...props }: AriaColorThumbProps) {
   return (
     <AriaColorThumb
-      className={composeRenderProps(className, (className) =>
-        cn('z-50 size-3 rounded-full ring-2 ring-stroke-white-0', className),
+      className={composeRenderProps(className, (renderClassName) =>
+        cn(
+          "ring-stroke-white-0 z-50 size-3 rounded-full ring-2",
+          renderClassName
+        )
       )}
       {...props}
     />
@@ -86,8 +96,8 @@ function ColorSwatchPicker({
 }: AriaColorSwatchPickerProps) {
   return (
     <AriaColorSwatchPicker
-      className={composeRenderProps(className, (className) =>
-        cn('flex w-full flex-wrap gap-1', className),
+      className={composeRenderProps(className, (renderClassName) =>
+        cn("flex w-full flex-wrap gap-1", renderClassName)
       )}
       {...props}
     />
@@ -100,11 +110,11 @@ function ColorSwatchPickerItem({
 }: AriaColorSwatchPickerItemProps) {
   return (
     <AriaColorSwatchPickerItem
-      className={composeRenderProps(className, (className) =>
+      className={composeRenderProps(className, (renderClassName) =>
         cn(
-          'group/swatch-item cursor-pointer p-1 focus:outline-none',
-          className,
-        ),
+          "group/swatch-item cursor-pointer p-1 focus:outline-none",
+          renderClassName
+        )
       )}
       {...props}
     />
@@ -112,22 +122,27 @@ function ColorSwatchPickerItem({
 }
 
 function ColorSwatch({ className, style, ...props }: AriaColorSwatchProps) {
+  const swatchStyle = React.useCallback(
+    ({ defaultStyle }: { defaultStyle: React.CSSProperties }) => ({
+      ...style,
+      background: `${defaultStyle.background},
+      repeating-conic-gradient(
+        #fff 0 90deg,
+        rgba(0,0,0,.3) 0 180deg) 
+      0% -25%/6px 6px`,
+    }),
+    [style]
+  );
+
   return (
     <AriaColorSwatch
-      className={composeRenderProps(className, (className) =>
+      className={composeRenderProps(className, (renderClassName) =>
         cn(
-          'size-4 rounded-full border-stroke-white-0 group-data-[selected=true]/swatch-item:border-2 group-data-[selected=true]/swatch-item:ring-[1.5px]',
-          className,
-        ),
+          "border-stroke-white-0 size-4 rounded-full group-data-[selected=true]/swatch-item:border-2 group-data-[selected=true]/swatch-item:ring-[1.5px]",
+          renderClassName
+        )
       )}
-      style={({ defaultStyle }) => ({
-        ...style,
-        background: `${defaultStyle.background},
-        repeating-conic-gradient(
-          #fff 0 90deg,
-          rgba(0,0,0,.3) 0 180deg) 
-        0% -25%/6px 6px`,
-      })}
+      style={swatchStyle}
       {...props}
     />
   );
@@ -137,42 +152,46 @@ const EyeDropperButton = React.forwardRef<
   HTMLButtonElement,
   React.HTMLAttributes<HTMLButtonElement>
 >(({ ...rest }, forwardedRef) => {
-  const state = React.useContext(ColorPickerStateContext)!;
+  const state = React.useContext(ColorPickerStateContext);
 
-  // eslint-disable-next-line
-  // @ts-ignore
-  if (typeof EyeDropper === 'undefined') {
+  const handleClick = React.useCallback(() => {
+    if (!state) {
+      return;
+    }
+    // @ts-expect-error EyeDropper API is not yet in standard TypeScript DOM lib
+    new EyeDropper()
+      .open()
+      .then((result: { sRGBHex: string }) =>
+        state.setColor(parseColor(result.sRGBHex))
+      );
+  }, [state]);
+
+  // @ts-expect-error EyeDropper API is not yet in standard TypeScript DOM lib
+  if (typeof EyeDropper === "undefined" || !state) {
     return null;
   }
 
   return (
     <button
+      aria-label="Eye dropper"
+      onClick={handleClick}
       ref={forwardedRef}
-      aria-label='Eye dropper'
-      onClick={() => {
-        // eslint-disable-next-line
-        // @ts-ignore
-        new EyeDropper()
-          .open()
-          .then((result: { sRGBHex: string }) =>
-            state.setColor(parseColor(result.sRGBHex)),
-          );
-      }}
+      type="button"
       {...rest}
     />
   );
 });
-EyeDropperButton.displayName = 'EyeDropperButton';
+EyeDropperButton.displayName = "EyeDropperButton";
 
 export {
-  ColorPicker as Root,
-  ColorField as Field,
   ColorArea as Area,
+  ColorField as Field,
+  ColorPicker as Root,
   ColorSlider as Slider,
-  SliderTrack,
-  ColorThumb as Thumb,
+  ColorSwatch as Swatch,
   ColorSwatchPicker as SwatchPicker,
   ColorSwatchPickerItem as SwatchPickerItem,
-  ColorSwatch as Swatch,
+  ColorThumb as Thumb,
   EyeDropperButton,
+  SliderTrack,
 };

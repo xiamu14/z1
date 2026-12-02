@@ -1,32 +1,33 @@
 // AlignUI ProgressBar v0.0.0
 
-import * as React from 'react';
-import { tv, type VariantProps } from '@/utils/tv';
-import { cn } from '../../utils/cn';
+import * as React from "react";
+import type { VariantProps } from "@/utils/tv";
+import { tv } from "@/utils/tv";
+import { cn } from "../../utils/cn";
 
 export const progressBarVariants = tv({
   slots: {
-    root: 'h-1.5 w-full rounded-full bg-bg-soft-200',
-    progress: 'h-full rounded-full transition-all duration-300 ease-out',
+    root: "bg-bg-soft-200 h-1.5 w-full rounded-full",
+    progress: "h-full rounded-full transition-all duration-300 ease-out",
   },
   variants: {
     color: {
       blue: {
-        progress: 'bg-information-base',
+        progress: "bg-information-base",
       },
       red: {
-        progress: 'bg-error-base',
+        progress: "bg-error-base",
       },
       orange: {
-        progress: 'bg-warning-base',
+        progress: "bg-warning-base",
       },
       green: {
-        progress: 'bg-success-base',
+        progress: "bg-success-base",
       },
     },
   },
   defaultVariants: {
-    color: 'blue',
+    color: "blue",
   },
 });
 
@@ -40,26 +41,26 @@ type ProgressBarRootProps = React.HTMLAttributes<HTMLDivElement> &
 const ProgressBarRoot = React.forwardRef<HTMLDivElement, ProgressBarRootProps>(
   (
     { className, extraClassName, color, value = 0, max = 100, ...rest },
-    forwardedRef,
+    forwardedRef
   ) => {
     const { root, progress } = progressBarVariants({ color });
     const safeValue = Math.min(max, Math.max(value, 0));
 
     return (
-      <div ref={forwardedRef} className={root({ class: className })} {...rest}>
+      <div className={root({ class: className })} ref={forwardedRef} {...rest}>
         <div
+          aria-valuemax={max}
+          aria-valuenow={value}
           className={cn(progress(), extraClassName)}
+          role="progressbar"
           style={{
             width: `${(safeValue / max) * 100}%`,
           }}
-          aria-valuenow={value}
-          aria-valuemax={max}
-          role='progressbar'
         />
       </div>
     );
-  },
+  }
 );
-ProgressBarRoot.displayName = 'ProgressBarRoot';
+ProgressBarRoot.displayName = "ProgressBarRoot";
 
 export { ProgressBarRoot as Root };

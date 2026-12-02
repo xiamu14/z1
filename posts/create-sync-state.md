@@ -4,8 +4,6 @@ description: 使用 createSyncState 和 useSyncState 获得同步最新状态
 cover: https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 ---
 
-## React 的 createSyncState
-
 源码如下:
 
 ```ts

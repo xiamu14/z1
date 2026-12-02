@@ -1,16 +1,16 @@
 // AlignUI SegmentedControl v0.0.0
 
-'use client';
+"use client";
 
-import * as React from 'react';
-import * as TabsPrimitive from '@radix-ui/react-tabs';
-import mergeRefs from 'merge-refs';
-import { Slottable } from '@radix-ui/react-slot';
-import { cn } from '@/utils/cn';
-import { useTabObserver } from '@/hooks/use-tab-observer';
+import { Slottable } from "@radix-ui/react-slot";
+import * as TabsPrimitive from "@radix-ui/react-tabs";
+import mergeRefs from "merge-refs";
+import * as React from "react";
+import { useTabObserver } from "@/hooks/use-tab-observer";
+import { cn } from "@/utils/cn";
 
 const SegmentedControlRoot = TabsPrimitive.Root;
-SegmentedControlRoot.displayName = 'SegmentedControlRoot';
+SegmentedControlRoot.displayName = "SegmentedControlRoot";
 
 const SegmentedControlList = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.List>,
@@ -29,35 +29,35 @@ const SegmentedControlList = React.forwardRef<
 
   return (
     <TabsPrimitive.List
-      ref={mergeRefs(forwardedRef, listRef)}
       className={cn(
-        'relative isolate grid w-full auto-cols-fr grid-flow-col gap-1 rounded-10 bg-bg-weak-50 p-1',
-        className,
+        "rounded-10 bg-bg-weak-50 relative isolate grid w-full auto-cols-fr grid-flow-col gap-1 p-1",
+        className
       )}
+      ref={mergeRefs(forwardedRef, listRef)}
       {...rest}
     >
       <Slottable>{children}</Slottable>
 
       {/* floating bg */}
       <div
+        aria-hidden="true"
         className={cn(
-          'absolute inset-y-1 left-0 -z-10 rounded-md bg-bg-white-0 shadow-toggle-switch transition-transform duration-300',
+          "bg-bg-white-0 shadow-toggle-switch absolute inset-y-1 left-0 -z-10 rounded-md transition-transform duration-300",
           {
             hidden: !mounted,
           },
-          floatingBgClassName,
+          floatingBgClassName
         )}
         style={{
           transform: `translate3d(${lineStyle.left}px, 0, 0)`,
           width: `${lineStyle.width}px`,
-          transitionTimingFunction: 'cubic-bezier(0.65, 0, 0.35, 1)',
+          transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
         }}
-        aria-hidden='true'
       />
     </TabsPrimitive.List>
   );
 });
-SegmentedControlList.displayName = 'SegmentedControlList';
+SegmentedControlList.displayName = "SegmentedControlList";
 
 const SegmentedControlTrigger = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.Trigger>,
@@ -65,36 +65,36 @@ const SegmentedControlTrigger = React.forwardRef<
 >(({ className, ...rest }, forwardedRef) => {
   return (
     <TabsPrimitive.Trigger
-      ref={forwardedRef}
       className={cn(
         // base
-        'peer',
-        'relative z-10 h-7 whitespace-nowrap rounded-md px-1 text-label-sm text-text-soft-400 outline-none',
-        'flex items-center justify-center gap-1.5',
-        'transition duration-300 ease-out',
+        "peer",
+        "text-label-sm text-text-soft-400 relative z-10 h-7 rounded-md px-1 whitespace-nowrap outline-none",
+        "flex items-center justify-center gap-1.5",
+        "transition duration-300 ease-out",
         // focus
-        'focus:outline-none',
+        "focus:outline-none",
         // active
-        'data-[state=active]:text-text-strong-950',
-        className,
+        "data-[state=active]:text-text-strong-950",
+        className
       )}
+      ref={forwardedRef}
       {...rest}
     />
   );
 });
-SegmentedControlTrigger.displayName = 'SegmentedControlTrigger';
+SegmentedControlTrigger.displayName = "SegmentedControlTrigger";
 
 const SegmentedControlContent = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>
->(({ ...rest }, forwardedRef) => {
-  return <TabsPrimitive.Content ref={forwardedRef} {...rest} />;
-});
-SegmentedControlContent.displayName = 'SegmentedControlContent';
+>(({ ...rest }, forwardedRef) => (
+  <TabsPrimitive.Content ref={forwardedRef} {...rest} />
+));
+SegmentedControlContent.displayName = "SegmentedControlContent";
 
 export {
-  SegmentedControlRoot as Root,
-  SegmentedControlList as List,
-  SegmentedControlTrigger as Trigger,
   SegmentedControlContent as Content,
+  SegmentedControlList as List,
+  SegmentedControlRoot as Root,
+  SegmentedControlTrigger as Trigger,
 };

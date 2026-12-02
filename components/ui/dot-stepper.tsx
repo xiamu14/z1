@@ -1,39 +1,40 @@
 // AlignUI DotStepper v0.0.0
 
-import * as React from 'react';
-import { tv, type VariantProps } from '@/utils/tv';
-import { recursiveCloneChildren } from '@/utils/recursive-clone-children';
-import { cn } from '@/utils/cn';
-import { Slot } from '@radix-ui/react-slot';
+import { Slot } from "@radix-ui/react-slot";
+import * as React from "react";
+import { cn } from "@/utils/cn";
+import { recursiveCloneChildren } from "@/utils/recursive-clone-children";
+import type { VariantProps } from "@/utils/tv";
+import { tv } from "@/utils/tv";
 
-const DOT_STEPPER_ROOT_NAME = 'DotStepperRoot';
-const DOT_STEPPER_ITEM_NAME = 'DotStepperItem';
+const DOT_STEPPER_ROOT_NAME = "DotStepperRoot";
+const DOT_STEPPER_ITEM_NAME = "DotStepperItem";
 
 export const dotStepperVariants = tv({
   slots: {
-    root: 'flex flex-wrap',
+    root: "flex flex-wrap",
     item: [
       // base
-      'shrink-0 rounded-full bg-bg-soft-200 outline-none transition duration-200 ease-out',
+      "bg-bg-soft-200 shrink-0 rounded-full transition duration-200 ease-out outline-none",
       // focus
-      'focus:outline-none',
-      'focus-visible:ring-2 focus-visible:ring-stroke-strong-950',
+      "focus:outline-none",
+      "focus-visible:ring-stroke-strong-950 focus-visible:ring-2",
     ],
   },
   variants: {
     size: {
       small: {
-        root: 'gap-2.5',
-        item: 'size-2',
+        root: "gap-2.5",
+        item: "size-2",
       },
       xsmall: {
-        root: 'gap-1.5',
-        item: 'size-1',
+        root: "gap-1.5",
+        item: "size-1",
       },
     },
   },
   defaultVariants: {
-    size: 'small',
+    size: "small",
   },
 });
 
@@ -52,7 +53,7 @@ function DotStepperRoot({
   ...rest
 }: DotStepperRootProps) {
   const uniqueId = React.useId();
-  const Component = asChild ? Slot : 'div';
+  const Component = asChild ? Slot : "div";
   const { root } = dotStepperVariants({ size });
 
   const sharedProps: DotStepperSharedProps = {
@@ -64,7 +65,7 @@ function DotStepperRoot({
     sharedProps,
     [DOT_STEPPER_ITEM_NAME],
     uniqueId,
-    asChild,
+    asChild
   );
 
   return (
@@ -83,20 +84,20 @@ type DotStepperItemProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
 
 const DotStepperItem = React.forwardRef<HTMLButtonElement, DotStepperItemProps>(
   ({ asChild, size, className, active, ...rest }, forwardedRef) => {
-    const Component = asChild ? Slot : 'button';
+    const Component = asChild ? Slot : "button";
     const { item } = dotStepperVariants({ size });
 
     return (
       <Component
-        ref={forwardedRef}
         className={cn(item({ class: className }), {
-          'bg-primary-base': active,
+          "bg-primary-base": active,
         })}
+        ref={forwardedRef}
         {...rest}
       />
     );
-  },
+  }
 );
 DotStepperItem.displayName = DOT_STEPPER_ITEM_NAME;
 
-export { DotStepperRoot as Root, DotStepperItem as Item };
+export { DotStepperItem as Item, DotStepperRoot as Root };

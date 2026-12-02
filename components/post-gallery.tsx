@@ -1,56 +1,53 @@
-'use client';
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import {
   ListBox,
   ListBoxItem,
   Size,
   Virtualizer,
   WaterfallLayout,
-} from 'react-aria-components';
-import { useEffect, useMemo, useState } from 'react';
-import { Box, HStack, VStack } from './ui/layouts';
-import { Divider } from './ui/divider';
-import Image from 'next/image';
-import { allPosts, PostType } from '@/.content';
-import Link from 'next/link';
-type CardType = PostType & { type?: 'music' | 'post' | 'video' };
+} from "react-aria-components";
+import type { PostType } from "@/.content";
+import { allPosts } from "@/.content";
+import { Divider } from "./ui/divider";
+import { Box, HStack, VStack } from "./ui/layouts";
 
-console.log('[allPosts]', allPosts.length);
+type CardType = PostType & { type?: "music" | "post" | "video" };
 
-const ItemContent: React.FC<{ data: PostType; onClick?: () => void }> = ({
-  data,
-  onClick,
-}) => {
-  return (
-    <div className='p-[6px]'>
-      <VStack className='cursor-pointer rounded-[10px] border bg-white p-[16px] hover:shadow-[rgba(149,157,165,0.2)_0px_8px_24px]'>
-        <HStack className='h-[18px] items-center gap-[10px]'>
-          <div className='h-full w-[4px] shrink-0 rounded-xl bg-primary-base'></div>
-          <h3 className='truncate font-bold text-static-black'>
-            {data.frontMatter.title}
-          </h3>
-        </HStack>
-        <Divider className='mb-[10px] mt-[12px]' />
-        <Box>{data.frontMatter.description ?? ''}</Box>
+console.log("[allPosts]", allPosts.length);
 
-        {data.frontMatter.cover && (
-          <Box className='mt-[10px] overflow-hidden rounded-[4px]'>
-            <Image
-              src={data.frontMatter.cover}
-              width={500}
-              height={300}
-              alt='picture'
-            />
-          </Box>
-        )}
-      </VStack>
-    </div>
-  );
-};
+const ItemContent: React.FC<{ data: PostType }> = ({ data }) => (
+  <div className="p-[6px]">
+    <VStack className="cursor-pointer rounded-[10px] border bg-white p-[16px] hover:shadow-[rgba(149,157,165,0.2)_0px_8px_24px]">
+      <HStack className="h-[18px] items-center gap-[10px]">
+        <div className="bg-primary-base h-full w-[4px] shrink-0 rounded-xl" />
+        <h3 className="text-static-black truncate font-bold">
+          {data.frontMatter.title}
+        </h3>
+      </HStack>
+      <Divider className="mt-[12px] mb-[10px]" />
+      <Box>{data.frontMatter.description ?? ""}</Box>
+
+      {data.frontMatter.cover ? (
+        <Box className="mt-[10px] overflow-hidden rounded-[4px]">
+          <Image
+            alt="picture"
+            height={300}
+            src={data.frontMatter.cover}
+            width={500}
+          />
+        </Box>
+      ) : null}
+    </VStack>
+  </div>
+);
 
 export default function PostGallery() {
   const allCards = useMemo(() => {
     const posts: CardType[] = [...allPosts].sort(
-      (a, b) => b.updateAt - a.updateAt,
+      (a, b) => b.updateAt - a.updateAt
     );
     return posts;
   }, []);
@@ -63,7 +60,7 @@ export default function PostGallery() {
   }, []);
 
   return (
-    <div className='scroll-smooth'>
+    <div className="scroll-smooth">
       <Virtualizer
         layout={WaterfallLayout}
         layoutOptions={{
@@ -73,17 +70,17 @@ export default function PostGallery() {
         }}
       >
         <ListBox
-          layout='grid'
-          aria-label='Virtualized waterfall layout'
-          selectionMode='multiple'
+          aria-label="Virtualized waterfall layout"
           items={allCards}
+          layout="grid"
+          selectionMode="multiple"
         >
           {(item) => {
             const card = item;
             return (
               <ListBoxItem>
                 {card ? (
-                  <Link key={card.id} href={`/post/${card.id}`}>
+                  <Link href={`/post/${card.id}`} key={card.id}>
                     <ItemContent data={card} />
                   </Link>
                 ) : null}

@@ -1,5 +1,9 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import * as React from 'react';
+import * as React from "react";
+
+interface CloneableChildProps {
+  asChild?: boolean;
+  children?: React.ReactNode;
+}
 
 /**
  * Recursively clones React children, adding additional props to components with matched display names.
@@ -14,10 +18,10 @@ import * as React from 'react';
  */
 export function recursiveCloneChildren(
   children: React.ReactNode,
-  additionalProps: any,
+  additionalProps: Record<string, unknown>,
   displayNames: string[],
   uniqueId: string,
-  asChild?: boolean,
+  asChild?: boolean
 ): React.ReactNode | React.ReactNode[] {
   const mappedChildren = React.Children.map(
     children,
@@ -27,25 +31,30 @@ export function recursiveCloneChildren(
       }
 
       const displayName =
-        (child.type as React.ComponentType)?.displayName || '';
+        (child.type as React.ComponentType)?.displayName || "";
       const newProps = displayNames.includes(displayName)
         ? additionalProps
         : {};
 
-      const childProps = (child as React.ReactElement<any>).props;
+      const childProps = (child as React.ReactElement<CloneableChildProps>)
+        .props;
 
       return React.cloneElement(
         child,
-        { ...newProps, key: `${uniqueId}-${index}` },
+        {
+          ...newProps,
+          // biome-ignore lint/suspicious/noArrayIndexKey: React.Children.map clones positional children with a stable uniqueId prefix
+          key: `${uniqueId}-${index}`,
+        },
         recursiveCloneChildren(
           childProps?.children,
           additionalProps,
           displayNames,
           uniqueId,
-          childProps?.asChild,
-        ),
+          childProps?.asChild
+        )
       );
-    },
+    }
   );
 
   return asChild ? mappedChildren?.[0] : mappedChildren;

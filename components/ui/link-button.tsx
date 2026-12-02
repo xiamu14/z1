@@ -1,80 +1,81 @@
 // AlignUI LinkButton v0.0.0
 
-import * as React from 'react';
-import { tv, type VariantProps } from '@/utils/tv';
-import { recursiveCloneChildren } from '@/utils/recursive-clone-children';
-import { Slot } from '@radix-ui/react-slot';
-import { PolymorphicComponentProps } from '@/utils/polymorphic';
+import { Slot } from "@radix-ui/react-slot";
+import * as React from "react";
+import type { PolymorphicComponentProps } from "@/utils/polymorphic";
+import { recursiveCloneChildren } from "@/utils/recursive-clone-children";
+import type { VariantProps } from "@/utils/tv";
+import { tv } from "@/utils/tv";
 
-const LINK_BUTTON_ROOT_NAME = 'LinkButtonRoot';
-const LINK_BUTTON_ICON_NAME = 'LinkButtonIcon';
+const LINK_BUTTON_ROOT_NAME = "LinkButtonRoot";
+const LINK_BUTTON_ICON_NAME = "LinkButtonIcon";
 
 export const linkButtonVariants = tv({
   slots: {
     root: [
       // base
-      'group inline-flex items-center justify-center whitespace-nowrap outline-none',
-      'transition duration-200 ease-out',
-      'underline decoration-transparent underline-offset-[3px]',
+      "group inline-flex items-center justify-center whitespace-nowrap outline-none",
+      "transition duration-200 ease-out",
+      "underline decoration-transparent underline-offset-[3px]",
       // hover
-      'hover:decoration-current',
+      "hover:decoration-current",
       // focus
-      'focus:outline-none focus-visible:underline',
+      "focus:outline-none focus-visible:underline",
       // disabled
-      'disabled:pointer-events-none disabled:text-text-disabled-300 disabled:no-underline',
+      "disabled:text-text-disabled-300 disabled:pointer-events-none disabled:no-underline",
     ],
-    icon: 'shrink-0',
+    icon: "shrink-0",
   },
   variants: {
     variant: {
       gray: {
         root: [
           // base
-          'text-text-sub-600',
+          "text-text-sub-600",
           // focus
-          'focus-visible:text-text-strong-950',
+          "focus-visible:text-text-strong-950",
         ],
       },
       black: {
-        root: 'text-text-strong-950',
+        root: "text-text-strong-950",
       },
       primary: {
         root: [
           // base
-          'text-primary-base',
+          "text-primary-base",
           // hover
-          'hover:text-primary-darker',
+          "hover:text-primary-darker",
         ],
       },
       error: {
         root: [
           // base
-          'text-error-base',
+          "text-error-base",
           // hover
-          'hover:text-red-700',
+          "hover:text-red-700",
         ],
       },
       modifiable: {},
     },
     size: {
       medium: {
-        root: 'h-5 gap-1 text-label-sm',
-        icon: 'size-5',
+        root: "text-label-sm h-5 gap-1",
+        icon: "size-5",
       },
       small: {
-        root: 'h-4 gap-1 text-label-xs',
-        icon: 'size-4',
+        root: "text-label-xs h-4 gap-1",
+        icon: "size-4",
       },
     },
     underline: {
       true: {
-        root: 'decoration-current',
+        root: "decoration-current",
       },
     },
   },
   defaultVariants: {
-    variant: 'gray',
-    size: 'medium',
+    variant: "gray",
+    size: "medium",
   },
 });
 
@@ -88,10 +89,10 @@ type LinkButtonProps = VariantProps<typeof linkButtonVariants> &
 const LinkButtonRoot = React.forwardRef<HTMLButtonElement, LinkButtonProps>(
   (
     { asChild, children, variant, size, underline, className, ...rest },
-    forwardedRef,
+    forwardedRef
   ) => {
     const uniqueId = React.useId();
-    const Component = asChild ? Slot : 'button';
+    const Component = asChild ? Slot : "button";
     const { root } = linkButtonVariants({ variant, size, underline });
 
     const sharedProps: LinkButtonSharedProps = {
@@ -104,19 +105,19 @@ const LinkButtonRoot = React.forwardRef<HTMLButtonElement, LinkButtonProps>(
       sharedProps,
       [LINK_BUTTON_ICON_NAME],
       uniqueId,
-      asChild,
+      asChild
     );
 
     return (
       <Component
-        ref={forwardedRef}
         className={root({ class: className })}
+        ref={forwardedRef}
         {...rest}
       >
         {extendedChildren}
       </Component>
     );
-  },
+  }
 );
 LinkButtonRoot.displayName = LINK_BUTTON_ROOT_NAME;
 
@@ -127,11 +128,11 @@ function LinkButtonIcon<T extends React.ElementType>({
   as,
   ...rest
 }: PolymorphicComponentProps<T, LinkButtonSharedProps>) {
-  const Component = as || 'div';
+  const Component = as || "div";
   const { icon } = linkButtonVariants({ variant, size });
 
   return <Component className={icon({ class: className })} {...rest} />;
 }
 LinkButtonIcon.displayName = LINK_BUTTON_ICON_NAME;
 
-export { LinkButtonRoot as Root, LinkButtonIcon as Icon };
+export { LinkButtonIcon as Icon, LinkButtonRoot as Root };

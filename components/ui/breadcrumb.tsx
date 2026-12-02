@@ -1,14 +1,14 @@
 // AlignUI Breadcrumb v0.0.0
 
-import * as React from 'react';
-import { Slot } from '@radix-ui/react-slot';
-import { cn } from '@/utils/cn';
-import { PolymorphicComponentProps } from '@/utils/polymorphic';
+import { Slot } from "@radix-ui/react-slot";
+import * as React from "react";
+import { cn } from "@/utils/cn";
+import type { PolymorphicComponentProps } from "@/utils/polymorphic";
 
-const BREADCRUMB_ROOT_NAME = 'BreadcrumbRoot';
-const BREADCRUMB_ITEM_NAME = 'BreadcrumbItem';
-const BREADCRUMB_ICON_NAME = 'BreadcrumbIcon';
-const BREADCRUMB_ARROW_NAME = 'BreadcrumbArrow';
+const BREADCRUMB_ROOT_NAME = "BreadcrumbRoot";
+const BREADCRUMB_ITEM_NAME = "BreadcrumbItem";
+const BREADCRUMB_ICON_NAME = "BreadcrumbIcon";
+const BREADCRUMB_ARROW_NAME = "BreadcrumbArrow";
 
 type BreadcrumbRootProps = React.HTMLAttributes<HTMLDivElement> & {
   asChild?: boolean;
@@ -20,10 +20,10 @@ function BreadcrumbRoot({
   className,
   ...rest
 }: BreadcrumbRootProps) {
-  const Component = asChild ? Slot : 'div';
+  const Component = asChild ? Slot : "div";
 
   return (
-    <Component className={cn('flex flex-wrap gap-1.5', className)} {...rest}>
+    <Component className={cn("flex flex-wrap gap-1.5", className)} {...rest}>
       {children}
     </Component>
   );
@@ -37,31 +37,31 @@ type BreadcrumbItemProps = React.HTMLAttributes<HTMLDivElement> & {
 
 const BreadcrumbItem = React.forwardRef<HTMLDivElement, BreadcrumbItemProps>(
   ({ asChild, children, className, active, ...rest }, forwardedRef) => {
-    const Component = asChild ? Slot : 'div';
+    const Component = asChild ? Slot : "div";
 
     return (
       <Component
-        ref={forwardedRef}
         className={cn(
           // base
-          'flex items-center gap-1.5 transition-colors duration-200 ease-out',
-          'text-label-sm text-text-sub-600',
+          "flex items-center gap-1.5 transition-colors duration-200 ease-out",
+          "text-label-sm text-text-sub-600",
           {
             // not active
-            'underline decoration-transparent': !active,
+            "underline decoration-transparent": !active,
             // hover
-            'hover:text-text-strong-950 hover:decoration-current': !active,
+            "hover:text-text-strong-950 hover:decoration-current": !active,
             // active
-            'text-text-strong-950': active,
+            "text-text-strong-950": active,
           },
-          className,
+          className
         )}
+        ref={forwardedRef}
         {...rest}
       >
         {children}
       </Component>
     );
-  },
+  }
 );
 BreadcrumbItem.displayName = BREADCRUMB_ITEM_NAME;
 
@@ -70,9 +70,9 @@ function BreadcrumbItemIcon<T extends React.ElementType>({
   as,
   ...rest
 }: PolymorphicComponentProps<T>) {
-  const Component = as || 'div';
+  const Component = as || "div";
 
-  return <Component className={cn('size-5', className)} {...rest} />;
+  return <Component className={cn("size-5", className)} {...rest} />;
 }
 BreadcrumbItemIcon.displayName = BREADCRUMB_ICON_NAME;
 
@@ -81,13 +81,13 @@ function BreadcrumbItemArrowIcon<T extends React.ElementType>({
   as,
   ...rest
 }: PolymorphicComponentProps<T>) {
-  const Component = as || 'div';
+  const Component = as || "div";
 
   return (
     <Component
       className={cn(
-        'flex size-5 select-none items-center justify-center text-text-disabled-300',
-        className,
+        "text-text-disabled-300 flex size-5 items-center justify-center select-none",
+        className
       )}
       {...rest}
     />
@@ -96,8 +96,8 @@ function BreadcrumbItemArrowIcon<T extends React.ElementType>({
 BreadcrumbItemArrowIcon.displayName = BREADCRUMB_ARROW_NAME;
 
 export {
-  BreadcrumbRoot as Root,
   BreadcrumbItem as Item,
-  BreadcrumbItemIcon as Icon,
   BreadcrumbItemArrowIcon as ArrowIcon,
+  BreadcrumbItemIcon as Icon,
+  BreadcrumbRoot as Root,
 };

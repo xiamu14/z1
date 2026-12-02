@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "generate": "bun run scripts/content.ts",
     "create": "bun run scripts/create.ts",
-    "format": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache"
+    "dev": "next dev",
+    "format": "ultracite fix",
+    "generate": "bun run scripts/content.ts",
+    "lint": "ultracite check",
+    "start": "next start"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.1",
@@ -48,17 +48,14 @@
     "tailwind-variants": "^0.2.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@shikijs/rehype": "^3.6.0",
     "@types/howler": "^2.2.12",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "15.0.2",
     "postcss": "^8",
-    "prettier": "^3.3.3",
-    "prettier-plugin-tailwindcss": "^0.6.8",
     "rehype-shikiji": "^0.10.2",
     "rehype-stringify": "^10.0.1",
     "remark-frontmatter": "^5.0.0",
@@ -69,6 +66,7 @@
     "tailwindcss": "^3.4.14",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5",
+    "ultracite": "8.3.2",
     "unified": "^11.0.5"
   }
 }

@@ -1,12 +1,12 @@
 // AlignUI Dropdown v0.0.0
 
-'use client';
+"use client";
 
-import * as React from 'react';
-import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import { cn } from '@/utils/cn';
-import { RiArrowRightSLine } from '@remixicon/react';
-import { PolymorphicComponentProps } from '@/utils/polymorphic';
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import { RiArrowRightSLine } from "@remixicon/react";
+import * as React from "react";
+import { cn } from "@/utils/cn";
+import type { PolymorphicComponentProps } from "@/utils/polymorphic";
 
 const DropdownMenu = DropdownMenuPrimitive.Root;
 const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
@@ -24,25 +24,25 @@ const DropdownMenuContent = React.forwardRef<
 >(({ className, sideOffset = 8, ...rest }, forwardedRef) => (
   <DropdownMenuPrimitive.Portal>
     <DropdownMenuPrimitive.Content
+      className={cn(
+        "bg-bg-white-0 shadow-regular-md ring-stroke-soft-200 z-50 w-[300px] overflow-hidden rounded-2xl p-2 ring-1 ring-inset",
+        "flex flex-col gap-1",
+        // origin
+        "data-[side=bottom]:origin-top data-[side=left]:origin-right data-[side=right]:origin-left data-[side=top]:origin-bottom",
+        // animation
+        "data-[state=open]:animate-in data-[state=open]:fade-in-0",
+        "data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+        "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+        "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        className
+      )}
       ref={forwardedRef}
       sideOffset={sideOffset}
-      className={cn(
-        'z-50 w-[300px] overflow-hidden rounded-2xl bg-bg-white-0 p-2 shadow-regular-md ring-1 ring-inset ring-stroke-soft-200',
-        'flex flex-col gap-1',
-        // origin
-        'data-[side=bottom]:origin-top data-[side=left]:origin-right data-[side=right]:origin-left data-[side=top]:origin-bottom',
-        // animation
-        'data-[state=open]:animate-in data-[state=open]:fade-in-0',
-        'data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
-        'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
-        'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
-        className,
-      )}
       {...rest}
     />
   </DropdownMenuPrimitive.Portal>
 ));
-DropdownMenuContent.displayName = 'DropdownMenuContent';
+DropdownMenuContent.displayName = "DropdownMenuContent";
 
 const DropdownMenuItem = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Item>,
@@ -51,74 +51,75 @@ const DropdownMenuItem = React.forwardRef<
   }
 >(({ className, inset, ...rest }, forwardedRef) => (
   <DropdownMenuPrimitive.Item
-    ref={forwardedRef}
     className={cn(
       // base
-      'group/item relative cursor-pointer select-none rounded-lg p-2 text-paragraph-sm text-text-strong-950 outline-none',
-      'flex items-center gap-2',
-      'transition duration-200 ease-out',
+      "group/item text-paragraph-sm text-text-strong-950 relative cursor-pointer rounded-lg p-2 outline-none select-none",
+      "flex items-center gap-2",
+      "transition duration-200 ease-out",
       // hover
-      'data-[highlighted]:bg-bg-weak-50',
+      "data-[highlighted]:bg-bg-weak-50",
       // focus
-      'focus:outline-none',
+      "focus:outline-none",
       // disabled
-      'data-[disabled]:text-text-disabled-300',
-      inset && 'pl-9',
-      className,
+      "data-[disabled]:text-text-disabled-300",
+      inset && "pl-9",
+      className
     )}
+    ref={forwardedRef}
     {...rest}
   />
 ));
-DropdownMenuItem.displayName = 'DropdownMenuItem';
+DropdownMenuItem.displayName = "DropdownMenuItem";
 
 function DropdownItemIcon<T extends React.ElementType>({
   className,
   as,
   ...rest
 }: PolymorphicComponentProps<T>) {
-  const Component = as || 'div';
+  const Component = as || "div";
 
   return (
     <Component
       className={cn(
         // base
-        'size-5 text-text-sub-600',
+        "text-text-sub-600 size-5",
         // disabled
-        'group-has-[[data-disabled]]:text-text-disabled-300',
-        className,
+        "group-has-[[data-disabled]]:text-text-disabled-300",
+        className
       )}
       {...rest}
     />
   );
 }
-DropdownItemIcon.displayName = 'DropdownItemIcon';
+DropdownItemIcon.displayName = "DropdownItemIcon";
 
 const DropdownMenuGroup = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Group>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Group>
 >(({ className, ...rest }, forwardedRef) => (
   <DropdownMenuPrimitive.Group
+    className={cn("flex flex-col gap-1", className)}
     ref={forwardedRef}
-    className={cn('flex flex-col gap-1', className)}
     {...rest}
   />
 ));
-DropdownMenuGroup.displayName = 'DropdownMenuGroup';
+DropdownMenuGroup.displayName = "DropdownMenuGroup";
 
 const DropdownMenuLabel = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Label>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label>
 >(({ className, ...rest }, forwardedRef) => (
+  // biome-ignore lint/a11y/noLabelWithoutControl: Radix DropdownMenu.Label renders a non-form menu heading div
   <DropdownMenuPrimitive.Label
-    ref={forwardedRef}
     className={cn(
-      'px-2 py-1 text-subheading-xs uppercase text-text-soft-400',
-      className,
+      "text-subheading-xs text-text-soft-400 px-2 py-1 uppercase",
+      className
     )}
+    ref={forwardedRef}
     {...rest}
   />
 ));
-DropdownMenuLabel.displayName = 'DropdownMenuLabel';
+DropdownMenuLabel.displayName = "DropdownMenuLabel";
 
 const DropdownMenuSubTrigger = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.SubTrigger>,
@@ -127,64 +128,64 @@ const DropdownMenuSubTrigger = React.forwardRef<
   }
 >(({ className, inset, children, ...rest }, forwardedRef) => (
   <DropdownMenuPrimitive.SubTrigger
-    ref={forwardedRef}
     className={cn(
       // base
-      'group/item relative cursor-pointer select-none rounded-lg p-2 text-paragraph-sm text-text-strong-950 outline-0',
-      'flex items-center gap-2',
-      'transition duration-200 ease-out',
+      "group/item text-paragraph-sm text-text-strong-950 relative cursor-pointer rounded-lg p-2 outline-0 select-none",
+      "flex items-center gap-2",
+      "transition duration-200 ease-out",
       // hover
-      'data-[highlighted]:bg-bg-weak-50',
+      "data-[highlighted]:bg-bg-weak-50",
       // disabled
-      'data-[disabled]:text-text-disabled-300',
-      inset && 'pl-9',
-      className,
+      "data-[disabled]:text-text-disabled-300",
+      inset && "pl-9",
+      className
     )}
+    ref={forwardedRef}
     {...rest}
   >
     {children}
-    <span className='flex-1' />
+    <span className="flex-1" />
     <DropdownItemIcon as={RiArrowRightSLine} />
   </DropdownMenuPrimitive.SubTrigger>
 ));
-DropdownMenuSubTrigger.displayName = 'DropdownMenuSubTrigger';
+DropdownMenuSubTrigger.displayName = "DropdownMenuSubTrigger";
 
 const DropdownMenuSubContent = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.SubContent>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent>
 >(({ className, ...rest }, forwardedRef) => (
   <DropdownMenuPrimitive.SubContent
-    ref={forwardedRef}
     className={cn(
-      'z-50 w-max overflow-hidden rounded-2xl bg-bg-white-0 p-2 shadow-regular-md ring-1 ring-inset ring-stroke-soft-200',
-      'flex flex-col gap-1',
+      "bg-bg-white-0 shadow-regular-md ring-stroke-soft-200 z-50 w-max overflow-hidden rounded-2xl p-2 ring-1 ring-inset",
+      "flex flex-col gap-1",
       // animation
-      'data-[state=open]:animate-in data-[state=open]:fade-in-0',
-      'data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
-      'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
-      'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
-      className,
+      "data-[state=open]:animate-in data-[state=open]:fade-in-0",
+      "data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+      "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+      "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
     )}
+    ref={forwardedRef}
     {...rest}
   />
 ));
-DropdownMenuSubContent.displayName = 'DropdownMenuSubContent';
+DropdownMenuSubContent.displayName = "DropdownMenuSubContent";
 
 export {
-  DropdownMenu as Root,
-  DropdownMenuPortal as Portal,
-  DropdownMenuTrigger as Trigger,
-  DropdownMenuContent as Content,
-  DropdownMenuItem as Item,
   DropdownItemIcon as ItemIcon,
-  DropdownMenuGroup as Group,
-  DropdownMenuLabel as Label,
-  DropdownMenuSub as MenuSub,
-  DropdownMenuSubTrigger as MenuSubTrigger,
-  DropdownMenuSubContent as MenuSubContent,
+  DropdownMenu as Root,
+  DropdownMenuArrow as Arrow,
   DropdownMenuCheckboxItem as CheckboxItem,
+  DropdownMenuContent as Content,
+  DropdownMenuGroup as Group,
+  DropdownMenuItem as Item,
+  DropdownMenuLabel as Label,
+  DropdownMenuPortal as Portal,
   DropdownMenuRadioGroup as RadioGroup,
   DropdownMenuRadioItem as RadioItem,
   DropdownMenuSeparator as Separator,
-  DropdownMenuArrow as Arrow,
+  DropdownMenuSub as MenuSub,
+  DropdownMenuSubContent as MenuSubContent,
+  DropdownMenuSubTrigger as MenuSubTrigger,
+  DropdownMenuTrigger as Trigger,
 };

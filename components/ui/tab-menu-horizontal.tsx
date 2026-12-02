@@ -1,32 +1,30 @@
 // AlignUI TabMenuHorizontal v0.0.0
 
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Slottable } from '@radix-ui/react-slot';
-import * as TabsPrimitive from '@radix-ui/react-tabs';
-import mergeRefs from 'merge-refs';
-import { cn } from '@/utils/cn';
-import type { PolymorphicComponentProps } from '@/utils/polymorphic';
-import { useTabObserver } from '@/hooks/use-tab-observer';
+import { Slottable } from "@radix-ui/react-slot";
+import * as TabsPrimitive from "@radix-ui/react-tabs";
+import mergeRefs from "merge-refs";
+import * as React from "react";
+import { useTabObserver } from "@/hooks/use-tab-observer";
+import { cn } from "@/utils/cn";
+import type { PolymorphicComponentProps } from "@/utils/polymorphic";
 
 const TabMenuHorizontalContent = TabsPrimitive.Content;
-TabMenuHorizontalContent.displayName = 'TabMenuHorizontalContent';
+TabMenuHorizontalContent.displayName = "TabMenuHorizontalContent";
 
 const TabMenuHorizontalRoot = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.Root>,
-  Omit<React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root>, 'orientation'>
->(({ className, ...rest }, forwardedRef) => {
-  return (
-    <TabsPrimitive.Root
-      ref={forwardedRef}
-      orientation='horizontal'
-      className={cn('w-full', className)}
-      {...rest}
-    />
-  );
-});
-TabMenuHorizontalRoot.displayName = 'TabMenuHorizontalRoot';
+  Omit<React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root>, "orientation">
+>(({ className, ...rest }, forwardedRef) => (
+  <TabsPrimitive.Root
+    className={cn("w-full", className)}
+    orientation="horizontal"
+    ref={forwardedRef}
+    {...rest}
+  />
+));
+TabMenuHorizontalRoot.displayName = "TabMenuHorizontalRoot";
 
 const TabMenuHorizontalList = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.List>,
@@ -49,7 +47,7 @@ const TabMenuHorizontalList = React.forwardRef<
 
         listWrapper.scrollTo({
           left: scrollPosition,
-          behavior: 'smooth',
+          behavior: "smooth",
         });
       }
     },
@@ -57,42 +55,42 @@ const TabMenuHorizontalList = React.forwardRef<
 
   return (
     <div
-      ref={listWrapperRef}
       className={cn(
-        'relative grid overflow-x-auto overflow-y-hidden overscroll-contain',
-        wrapperClassName,
+        "relative grid overflow-x-auto overflow-y-hidden overscroll-contain",
+        wrapperClassName
       )}
+      ref={listWrapperRef}
     >
       <TabsPrimitive.List
-        ref={mergeRefs(forwardedRef, listRef)}
         className={cn(
-          'group/tab-list relative flex h-12 items-center gap-6 whitespace-nowrap border-y border-stroke-soft-200',
-          className,
+          "group/tab-list border-stroke-soft-200 relative flex h-12 items-center gap-6 border-y whitespace-nowrap",
+          className
         )}
+        ref={mergeRefs(forwardedRef, listRef)}
         {...rest}
       >
         <Slottable>{children}</Slottable>
 
         {/* Floating Bg */}
         <div
+          aria-hidden="true"
           className={cn(
-            'absolute -bottom-px left-0 h-0.5 bg-primary-base opacity-0 transition-all duration-300 group-has-[[data-state=active]]/tab-list:opacity-100',
+            "bg-primary-base absolute -bottom-px left-0 h-0.5 opacity-0 transition-all duration-300 group-has-[[data-state=active]]/tab-list:opacity-100",
             {
               hidden: !mounted,
-            },
+            }
           )}
           style={{
             transform: `translate3d(${lineStyle.left}px, 0, 0)`,
             width: `${lineStyle.width}px`,
-            transitionTimingFunction: 'cubic-bezier(0.65, 0, 0.35, 1)',
+            transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
           }}
-          aria-hidden='true'
         />
       </TabsPrimitive.List>
     </div>
   );
 });
-TabMenuHorizontalList.displayName = 'TabMenuHorizontalList';
+TabMenuHorizontalList.displayName = "TabMenuHorizontalList";
 
 const TabMenuHorizontalTrigger = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.Trigger>,
@@ -100,68 +98,68 @@ const TabMenuHorizontalTrigger = React.forwardRef<
 >(({ className, ...rest }, forwardedRef) => {
   return (
     <TabsPrimitive.Trigger
-      ref={forwardedRef}
       className={cn(
         // base
-        'group/tab-item h-12 py-3.5 text-label-sm text-text-sub-600 outline-none',
-        'flex items-center justify-center gap-1.5',
-        'transition duration-200 ease-out',
+        "group/tab-item text-label-sm text-text-sub-600 h-12 py-3.5 outline-none",
+        "flex items-center justify-center gap-1.5",
+        "transition duration-200 ease-out",
         // focus
-        'focus:outline-none',
+        "focus:outline-none",
         // active
-        'data-[state=active]:text-text-strong-950',
-        className,
+        "data-[state=active]:text-text-strong-950",
+        className
       )}
+      ref={forwardedRef}
       {...rest}
     />
   );
 });
-TabMenuHorizontalTrigger.displayName = 'TabMenuHorizontalTrigger';
+TabMenuHorizontalTrigger.displayName = "TabMenuHorizontalTrigger";
 
 function TabMenuHorizontalIcon<T extends React.ElementType>({
   className,
   as,
   ...rest
 }: PolymorphicComponentProps<T>) {
-  const Component = as || 'div';
+  const Component = as || "div";
 
   return (
     <Component
       className={cn(
         // base
-        'size-5 text-text-sub-600',
-        'transition duration-200 ease-out',
+        "text-text-sub-600 size-5",
+        "transition duration-200 ease-out",
         // active
-        'group-data-[state=active]/tab-item:text-primary-base',
-        className,
+        "group-data-[state=active]/tab-item:text-primary-base",
+        className
       )}
       {...rest}
     />
   );
 }
-TabMenuHorizontalIcon.displayName = 'TabsHorizontalIcon';
+TabMenuHorizontalIcon.displayName = "TabsHorizontalIcon";
 
 function TabMenuHorizontalArrowIcon<T extends React.ElementType>({
   className,
   as,
   ...rest
 }: PolymorphicComponentProps<T, React.HTMLAttributes<HTMLDivElement>>) {
-  const Component = as || 'div';
+  const Component = as || "div";
 
   return (
     <Component
-      className={cn('size-5 text-text-sub-600', className)}
+      className={cn("text-text-sub-600 size-5", className)}
       {...rest}
     />
   );
 }
-TabMenuHorizontalArrowIcon.displayName = 'TabsHorizontalArrow';
+TabMenuHorizontalArrowIcon.displayName = "TabsHorizontalArrow";
 
 export {
-  TabMenuHorizontalRoot as Root,
-  TabMenuHorizontalList as List,
-  TabMenuHorizontalTrigger as Trigger,
-  TabMenuHorizontalIcon as Icon,
   TabMenuHorizontalArrowIcon as ArrowIcon,
   TabMenuHorizontalContent as Content,
+  TabMenuHorizontalIcon as Icon,
+  TabMenuHorizontalList as List,
+  TabMenuHorizontalRoot as Root,
+  TabMenuHorizontalTrigger as Trigger,
 };

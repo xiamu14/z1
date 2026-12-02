@@ -1,24 +1,25 @@
 // AlignUI SocialButton v0.0.0
 
-import * as React from 'react';
-import { tv, type VariantProps } from '@/utils/tv';
-import { recursiveCloneChildren } from '@/utils/recursive-clone-children';
-import { Slot } from '@radix-ui/react-slot';
-import { PolymorphicComponentProps } from '@/utils/polymorphic';
+import { Slot } from "@radix-ui/react-slot";
+import * as React from "react";
+import type { PolymorphicComponentProps } from "@/utils/polymorphic";
+import { recursiveCloneChildren } from "@/utils/recursive-clone-children";
+import type { VariantProps } from "@/utils/tv";
+import { tv } from "@/utils/tv";
 
-const SOCIAL_BUTTON_ROOT_NAME = 'SocialButtonRoot';
-const SOCIAL_BUTTON_ICON_NAME = 'SocialButtonIcon';
+const SOCIAL_BUTTON_ROOT_NAME = "SocialButtonRoot";
+const SOCIAL_BUTTON_ICON_NAME = "SocialButtonIcon";
 
 export const socialButtonVariants = tv({
   slots: {
     root: [
       // base
-      'relative inline-flex h-10 items-center justify-center gap-3.5 whitespace-nowrap rounded-10 px-4 text-label-sm outline-none',
-      'transition duration-200 ease-out',
+      "rounded-10 text-label-sm relative inline-flex h-10 items-center justify-center gap-3.5 px-4 whitespace-nowrap outline-none",
+      "transition duration-200 ease-out",
       // focus
-      'focus:outline-none',
+      "focus:outline-none",
     ],
-    icon: 'relative z-10 -mx-1.5 size-5 shrink-0',
+    icon: "relative z-10 -mx-1.5 size-5 shrink-0",
   },
   variants: {
     brand: {
@@ -34,23 +35,23 @@ export const socialButtonVariants = tv({
       filled: {
         root: [
           // base
-          'text-static-white',
+          "text-static-white",
           // before
-          'before:pointer-events-none before:absolute before:inset-0 before:rounded-10 before:opacity-0 before:transition before:duration-200 before:ease-out',
+          "before:rounded-10 before:pointer-events-none before:absolute before:inset-0 before:opacity-0 before:transition before:duration-200 before:ease-out",
           // hover
-          'hover:before:opacity-100',
+          "hover:before:opacity-100",
           // focus
-          'focus-visible:shadow-button-important-focus',
+          "focus-visible:shadow-button-important-focus",
         ],
       },
       stroke: {
         root: [
           // base
-          'bg-bg-white-0 text-text-strong-950 shadow-regular-xs ring-1 ring-inset ring-stroke-soft-200',
+          "bg-bg-white-0 text-text-strong-950 shadow-regular-xs ring-stroke-soft-200 ring-1 ring-inset",
           // hover
-          'hover:bg-bg-weak-50 hover:shadow-none hover:ring-transparent',
+          "hover:bg-bg-weak-50 hover:shadow-none hover:ring-transparent",
           // focus
-          'focus-visible:shadow-button-important-focus focus-visible:ring-stroke-strong-950',
+          "focus-visible:shadow-button-important-focus focus-visible:ring-stroke-strong-950",
         ],
       },
     },
@@ -58,86 +59,86 @@ export const socialButtonVariants = tv({
   compoundVariants: [
     //#region mode=filled
     {
-      brand: 'apple',
-      mode: 'filled',
+      brand: "apple",
+      mode: "filled",
       class: {
         root: [
           // base
-          'bg-static-black',
+          "bg-static-black",
           // before
-          'before:bg-white-alpha-16',
+          "before:bg-white-alpha-16",
         ],
       },
     },
     {
-      brand: 'twitter',
-      mode: 'filled',
+      brand: "twitter",
+      mode: "filled",
       class: {
         root: [
           // base
-          'bg-static-black',
+          "bg-static-black",
           // before
-          'before:bg-white-alpha-16',
+          "before:bg-white-alpha-16",
         ],
       },
     },
     {
-      brand: 'google',
-      mode: 'filled',
+      brand: "google",
+      mode: "filled",
       class: {
         root: [
           // base
-          'bg-[#f14336]',
+          "bg-[#f14336]",
           // before
-          'before:bg-static-black/[.16]',
+          "before:bg-static-black/[.16]",
         ],
       },
     },
     {
-      brand: 'facebook',
-      mode: 'filled',
+      brand: "facebook",
+      mode: "filled",
       class: {
         root: [
           // base
-          'bg-[#1977f3]',
+          "bg-[#1977f3]",
           // before
-          'before:bg-static-black/[.16]',
+          "before:bg-static-black/[.16]",
         ],
       },
     },
     {
-      brand: 'linkedin',
-      mode: 'filled',
+      brand: "linkedin",
+      mode: "filled",
       class: {
         root: [
           // base
-          'bg-[#0077b5]',
+          "bg-[#0077b5]",
           // before
-          'before:bg-static-black/[.16]',
+          "before:bg-static-black/[.16]",
         ],
       },
     },
     {
-      brand: 'github',
-      mode: 'filled',
+      brand: "github",
+      mode: "filled",
       class: {
         root: [
           // base
-          'bg-[#24292f]',
+          "bg-[#24292f]",
           // before
-          'before:bg-white-alpha-16',
+          "before:bg-white-alpha-16",
         ],
       },
     },
     {
-      brand: 'dropbox',
-      mode: 'filled',
+      brand: "dropbox",
+      mode: "filled",
       class: {
         root: [
           // base
-          'bg-[#3984ff]',
+          "bg-[#3984ff]",
           // before
-          'before:bg-static-black/[.16]',
+          "before:bg-static-black/[.16]",
         ],
       },
     },
@@ -145,39 +146,39 @@ export const socialButtonVariants = tv({
 
     //#region mode=stroke
     {
-      brand: 'apple',
-      mode: 'stroke',
+      brand: "apple",
+      mode: "stroke",
       class: {
         root: [
           // base
-          'text-social-apple',
+          "text-social-apple",
         ],
       },
     },
     {
-      brand: 'twitter',
-      mode: 'stroke',
+      brand: "twitter",
+      mode: "stroke",
       class: {
         root: [
           // base
-          'text-social-twitter',
+          "text-social-twitter",
         ],
       },
     },
     {
-      brand: 'github',
-      mode: 'stroke',
+      brand: "github",
+      mode: "stroke",
       class: {
         root: [
           // base
-          'text-social-github',
+          "text-social-github",
         ],
       },
     },
     //#endregion
   ],
   defaultVariants: {
-    mode: 'filled',
+    mode: "filled",
   },
 });
 
@@ -191,7 +192,7 @@ type SocialButtonProps = VariantProps<typeof socialButtonVariants> &
 const SocialButtonRoot = React.forwardRef<HTMLButtonElement, SocialButtonProps>(
   ({ asChild, children, mode, brand, className, ...rest }, forwardedRef) => {
     const uniqueId = React.useId();
-    const Component = asChild ? Slot : 'button';
+    const Component = asChild ? Slot : "button";
     const { root } = socialButtonVariants({ brand, mode });
 
     const sharedProps: SocialButtonSharedProps = {
@@ -204,19 +205,19 @@ const SocialButtonRoot = React.forwardRef<HTMLButtonElement, SocialButtonProps>(
       sharedProps,
       [SOCIAL_BUTTON_ICON_NAME],
       uniqueId,
-      asChild,
+      asChild
     );
 
     return (
       <Component
-        ref={forwardedRef}
         className={root({ class: className })}
+        ref={forwardedRef}
         {...rest}
       >
         {extendedChildren}
       </Component>
     );
-  },
+  }
 );
 SocialButtonRoot.displayName = SOCIAL_BUTTON_ROOT_NAME;
 
@@ -227,11 +228,11 @@ function SocialButtonIcon<T extends React.ElementType>({
   as,
   ...rest
 }: PolymorphicComponentProps<T, SocialButtonSharedProps>) {
-  const Component = as || 'div';
+  const Component = as || "div";
   const { icon } = socialButtonVariants({ brand, mode });
 
   return <Component className={icon({ class: className })} {...rest} />;
 }
 SocialButtonIcon.displayName = SOCIAL_BUTTON_ICON_NAME;
 
-export { SocialButtonRoot as Root, SocialButtonIcon as Icon };
+export { SocialButtonIcon as Icon, SocialButtonRoot as Root };

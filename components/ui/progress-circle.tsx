@@ -1,52 +1,53 @@
 // AlignUI ProgressCircle v0.0.0
 
-import * as React from 'react';
-import { cn } from '@/utils/cn';
-import { tv, type VariantProps } from '@/utils/tv';
+import * as React from "react";
+import { cn } from "@/utils/cn";
+import type { VariantProps } from "@/utils/tv";
+import { tv } from "@/utils/tv";
 
 export const progressCircleVariants = tv({
   slots: {
-    text: '',
+    text: "",
   },
   variants: {
     size: {
-      '80': { text: 'text-label-sm' },
-      '72': { text: 'text-label-sm' },
-      '64': { text: 'text-label-sm' },
-      '56': { text: 'text-label-xs' },
-      '48': { text: 'text-label-xs' },
+      "80": { text: "text-label-sm" },
+      "72": { text: "text-label-sm" },
+      "64": { text: "text-label-sm" },
+      "56": { text: "text-label-xs" },
+      "48": { text: "text-label-xs" },
     },
   },
   defaultVariants: {
-    size: '80',
+    size: "80",
   },
 });
 
 function getSizes({
   size,
-}: Pick<VariantProps<typeof progressCircleVariants>, 'size'>) {
+}: Pick<VariantProps<typeof progressCircleVariants>, "size">) {
   switch (size) {
-    case '80':
+    case "80":
       return {
         strokeWidth: 6.4,
         radius: 40,
       };
-    case '72':
+    case "72":
       return {
         strokeWidth: 5.75,
         radius: 36,
       };
-    case '64':
+    case "64":
       return {
         strokeWidth: 5.1,
         radius: 32,
       };
-    case '56':
+    case "56":
       return {
         strokeWidth: 4.5,
         radius: 28,
       };
-    case '48':
+    case "48":
       return {
         strokeWidth: 6.7,
         radius: 24,
@@ -59,7 +60,7 @@ function getSizes({
   }
 }
 
-type ProgressCircleRootProps = Omit<React.SVGProps<SVGSVGElement>, 'value'> &
+type ProgressCircleRootProps = Omit<React.SVGProps<SVGSVGElement>, "value"> &
   VariantProps<typeof progressCircleVariants> & {
     value?: number;
     max?: number;
@@ -79,7 +80,7 @@ const ProgressCircleRoot = React.forwardRef<
       children,
       ...rest
     }: ProgressCircleRootProps,
-    forwardedRef,
+    forwardedRef
   ) => {
     const { text } = progressCircleVariants({ size });
     const { strokeWidth, radius } = getSizes({ size });
@@ -89,56 +90,54 @@ const ProgressCircleRoot = React.forwardRef<
     const offset = circumference - (safeValue / max) * circumference;
 
     return (
-      <>
-        <div className={cn('relative', className)}>
-          <svg
-            ref={forwardedRef}
-            width={radius * 2}
-            height={radius * 2}
-            viewBox={`0 0 ${radius * 2} ${radius * 2}`}
-            className='-rotate-90'
-            role='progressbar'
-            aria-valuenow={value}
-            aria-valuemin={0}
-            aria-valuemax={max}
-            {...rest}
-          >
+      <div className={cn("relative", className)}>
+        <svg
+          aria-valuemax={max}
+          aria-valuemin={0}
+          aria-valuenow={value}
+          className="-rotate-90"
+          height={radius * 2}
+          ref={forwardedRef}
+          role="progressbar"
+          viewBox={`0 0 ${radius * 2} ${radius * 2}`}
+          width={radius * 2}
+          {...rest}
+        >
+          <circle
+            className="stroke-bg-soft-200"
+            cx={radius}
+            cy={radius}
+            fill="none"
+            r={normalizedRadius}
+            strokeWidth={strokeWidth}
+          />
+          {safeValue >= 0 && (
             <circle
-              r={normalizedRadius}
+              className="stroke-primary-base transition-all duration-300 ease-out"
               cx={radius}
               cy={radius}
+              fill="none"
+              r={normalizedRadius}
+              strokeDasharray={`${circumference} ${circumference}`}
+              strokeDashoffset={offset}
               strokeWidth={strokeWidth}
-              fill='none'
-              className='stroke-bg-soft-200'
             />
-            {safeValue >= 0 && (
-              <circle
-                r={normalizedRadius}
-                cx={radius}
-                cy={radius}
-                strokeWidth={strokeWidth}
-                strokeDasharray={`${circumference} ${circumference}`}
-                strokeDashoffset={offset}
-                fill='none'
-                className='stroke-primary-base transition-all duration-300 ease-out'
-              />
-            )}
-          </svg>
-          {children && (
-            <div
-              className={text({
-                class:
-                  'absolute inset-0 flex items-center justify-center text-center',
-              })}
-            >
-              {children}
-            </div>
           )}
-        </div>
-      </>
+        </svg>
+        {children ? (
+          <div
+            className={text({
+              class:
+                "absolute inset-0 flex items-center justify-center text-center",
+            })}
+          >
+            {children}
+          </div>
+        ) : null}
+      </div>
     );
-  },
+  }
 );
-ProgressCircleRoot.displayName = 'ProgressCircleRoot';
+ProgressCircleRoot.displayName = "ProgressCircleRoot";
 
 export { ProgressCircleRoot as Root };

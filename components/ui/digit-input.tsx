@@ -1,11 +1,11 @@
 // AlignUI DigitInput v0.0.0
 
-import * as React from 'react';
-import { cn } from '@/utils/cn';
+import * as React from "react";
+import type { OTPInputProps } from "react-otp-input";
+import OtpInput from "react-otp-input";
+import { cn } from "@/utils/cn";
 
-import OtpInput, { OTPInputProps } from 'react-otp-input';
-
-type OtpOptions = Omit<OTPInputProps, 'renderInput'>;
+type OtpOptions = Omit<OTPInputProps, "renderInput">;
 
 type DigitInputProps = {
   className?: string;
@@ -19,53 +19,54 @@ function DigitInput({
   hasError,
   ...rest
 }: DigitInputProps) {
+  const renderInput = React.useCallback(
+    (inputProps: React.ComponentPropsWithoutRef<"input">) => (
+      <DigitInputSlot disabled={disabled} hasError={hasError} {...inputProps} />
+    ),
+    [disabled, hasError]
+  );
+
   return (
     <OtpInput
-      containerStyle={cn('flex w-full items-center gap-2.5', className)}
+      containerStyle={cn("flex w-full items-center gap-2.5", className)}
+      renderInput={renderInput}
       skipDefaultStyles
-      renderInput={(inputProps) => (
-        <DigitInputSlot
-          disabled={disabled}
-          hasError={hasError}
-          {...inputProps}
-        />
-      )}
       {...rest}
     />
   );
 }
-DigitInput.displayName = 'DigitInput';
+DigitInput.displayName = "DigitInput";
 
 const DigitInputSlot = React.forwardRef<
-  React.ComponentRef<'input'>,
-  React.ComponentPropsWithoutRef<'input'> & {
+  React.ComponentRef<"input">,
+  React.ComponentPropsWithoutRef<"input"> & {
     hasError?: boolean;
   }
 >(({ className, hasError, ...rest }, forwardedRef) => {
   return (
     <input
-      ref={forwardedRef}
       className={cn(
-        'h-16 w-full min-w-0 rounded-10 bg-bg-white-0 text-center text-title-h5 text-text-strong-950 shadow-regular-xs outline-none ring-1 ring-inset ring-stroke-soft-200',
-        'transition duration-200 ease-out',
+        "rounded-10 bg-bg-white-0 text-title-h5 text-text-strong-950 shadow-regular-xs ring-stroke-soft-200 h-16 w-full min-w-0 text-center ring-1 outline-none ring-inset",
+        "transition duration-200 ease-out",
         // hover
-        'hover:bg-bg-weak-50 hover:shadow-none hover:ring-transparent',
+        "hover:bg-bg-weak-50 hover:shadow-none hover:ring-transparent",
         // focus
-        'focus:shadow-button-important-focus focus:outline-none focus:ring-stroke-strong-950',
+        "focus:shadow-button-important-focus focus:ring-stroke-strong-950 focus:outline-none",
         // selection
-        'selection:bg-none',
+        "selection:bg-none",
         // disabled
-        'disabled:bg-bg-weak-50 disabled:text-text-disabled-300 disabled:shadow-none disabled:ring-transparent',
+        "disabled:bg-bg-weak-50 disabled:text-text-disabled-300 disabled:shadow-none disabled:ring-transparent",
         {
-          'ring-error-base hover:ring-error-base focus:shadow-button-error-focus focus:ring-error-base':
+          "ring-error-base hover:ring-error-base focus:shadow-button-error-focus focus:ring-error-base":
             hasError,
         },
-        className,
+        className
       )}
+      ref={forwardedRef}
       {...rest}
     />
   );
 });
-DigitInputSlot.displayName = 'DigitInputSlot';
+DigitInputSlot.displayName = "DigitInputSlot";
 
 export { DigitInput as Root };

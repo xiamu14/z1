@@ -1,4 +1,4 @@
-export { Box } from "./Box";
-export { HStack } from "./HStack";
-export { VStack } from "./VStack";
-export { Center } from "./Center";
+export { Box } from "./box";
+export { Center } from "./center";
+export { HStack } from "./h-stack";
+export { VStack } from "./v-stack";

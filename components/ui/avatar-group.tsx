@@ -1,61 +1,62 @@
 // AlignUI AvatarGroup v0.0.0
 
-import * as React from 'react';
-import { tv, type VariantProps } from '@/utils/tv';
-import { recursiveCloneChildren } from '@/utils/recursive-clone-children';
-import { AVATAR_ROOT_NAME } from './avatar';
+import * as React from "react";
+import { recursiveCloneChildren } from "@/utils/recursive-clone-children";
+import type { VariantProps } from "@/utils/tv";
+import { tv } from "@/utils/tv";
+import { AVATAR_ROOT_NAME } from "./avatar";
 
-const AVATAR_GROUP_ROOT_NAME = 'AvatarGroupRoot';
-const AVATAR_GROUP_OVERFLOW_NAME = 'AvatarGroupOverflow';
+const AVATAR_GROUP_ROOT_NAME = "AvatarGroupRoot";
+const AVATAR_GROUP_OVERFLOW_NAME = "AvatarGroupOverflow";
 
 export const avatarGroupVariants = tv({
   slots: {
-    root: 'flex *:ring-2 *:ring-stroke-white-0',
+    root: "*:ring-stroke-white-0 flex *:ring-2",
     overflow:
-      'relative flex shrink-0 items-center justify-center rounded-full bg-bg-weak-50 text-center text-text-sub-600',
+      "bg-bg-weak-50 text-text-sub-600 relative flex shrink-0 items-center justify-center rounded-full text-center",
   },
   variants: {
     size: {
-      '80': {
-        root: '-space-x-4',
-        overflow: 'size-20 text-title-h5',
+      "80": {
+        root: "-space-x-4",
+        overflow: "text-title-h5 size-20",
       },
-      '72': {
-        root: '-space-x-4',
-        overflow: 'size-[72px] text-title-h5',
+      "72": {
+        root: "-space-x-4",
+        overflow: "text-title-h5 size-[72px]",
       },
-      '64': {
-        root: '-space-x-4',
-        overflow: 'size-16 text-title-h5',
+      "64": {
+        root: "-space-x-4",
+        overflow: "text-title-h5 size-16",
       },
-      '56': {
-        root: '-space-x-4',
-        overflow: 'size-14 text-title-h5',
+      "56": {
+        root: "-space-x-4",
+        overflow: "text-title-h5 size-14",
       },
-      '48': {
-        root: '-space-x-3',
-        overflow: 'size-12 text-title-h6',
+      "48": {
+        root: "-space-x-3",
+        overflow: "text-title-h6 size-12",
       },
-      '40': {
-        root: '-space-x-3',
-        overflow: 'size-10 text-label-md',
+      "40": {
+        root: "-space-x-3",
+        overflow: "text-label-md size-10",
       },
-      '32': {
-        root: '-space-x-1.5',
-        overflow: 'size-8 text-label-sm',
+      "32": {
+        root: "-space-x-1.5",
+        overflow: "text-label-sm size-8",
       },
-      '24': {
-        root: '-space-x-1',
-        overflow: 'size-6 text-label-xs',
+      "24": {
+        root: "-space-x-1",
+        overflow: "text-label-xs size-6",
       },
-      '20': {
-        root: '-space-x-1',
-        overflow: 'size-5 text-subheading-2xs',
+      "20": {
+        root: "-space-x-1",
+        overflow: "text-subheading-2xs size-5",
       },
     },
   },
   defaultVariants: {
-    size: '80',
+    size: "80",
   },
 });
 
@@ -81,7 +82,7 @@ function AvatarGroupRoot({
     children as React.ReactElement[],
     sharedProps,
     [AVATAR_ROOT_NAME, AVATAR_GROUP_OVERFLOW_NAME],
-    uniqueId,
+    uniqueId
   );
 
   return (
@@ -108,4 +109,4 @@ function AvatarGroupOverflow({
 }
 AvatarGroupOverflow.displayName = AVATAR_GROUP_OVERFLOW_NAME;
 
-export { AvatarGroupRoot as Root, AvatarGroupOverflow as Overflow };
+export { AvatarGroupOverflow as Overflow, AvatarGroupRoot as Root };

@@ -1,48 +1,49 @@
 // AlignUI Badge v0.0.0
 
-import * as React from 'react';
-import { tv, type VariantProps } from '@/utils/tv';
-import { recursiveCloneChildren } from '@/utils/recursive-clone-children';
-import type { PolymorphicComponentProps } from '@/utils/polymorphic';
-import { Slot } from '@radix-ui/react-slot';
+import { Slot } from "@radix-ui/react-slot";
+import * as React from "react";
+import type { PolymorphicComponentProps } from "@/utils/polymorphic";
+import { recursiveCloneChildren } from "@/utils/recursive-clone-children";
+import type { VariantProps } from "@/utils/tv";
+import { tv } from "@/utils/tv";
 
-const BADGE_ROOT_NAME = 'BadgeRoot';
-const BADGE_ICON_NAME = 'BadgeIcon';
-const BADGE_DOT_NAME = 'BadgeDot';
+const BADGE_ROOT_NAME = "BadgeRoot";
+const BADGE_ICON_NAME = "BadgeIcon";
+const BADGE_DOT_NAME = "BadgeDot";
 
 export const badgeVariants = tv({
   slots: {
-    root: 'inline-flex items-center justify-center rounded-full leading-none transition duration-200 ease-out',
-    icon: 'shrink-0',
+    root: "inline-flex items-center justify-center rounded-full leading-none transition duration-200 ease-out",
+    icon: "shrink-0",
     dot: [
       // base
-      'dot',
-      'flex items-center justify-center',
+      "dot",
+      "flex items-center justify-center",
       // before
-      'before:size-1 before:rounded-full before:bg-current',
+      "before:size-1 before:rounded-full before:bg-current",
     ],
   },
   variants: {
     size: {
       small: {
-        root: 'h-4 gap-1.5 px-2 text-subheading-2xs uppercase has-[>.dot]:gap-2',
-        icon: '-mx-1 size-3',
-        dot: '-mx-2 size-4',
+        root: "text-subheading-2xs h-4 gap-1.5 px-2 uppercase has-[>.dot]:gap-2",
+        icon: "-mx-1 size-3",
+        dot: "-mx-2 size-4",
       },
       medium: {
-        root: 'h-5 gap-1.5 px-2 text-label-xs',
-        icon: '-mx-1 size-4',
-        dot: '-mx-1.5 size-4',
+        root: "text-label-xs h-5 gap-1.5 px-2",
+        icon: "-mx-1 size-4",
+        dot: "-mx-1.5 size-4",
       },
     },
     variant: {
       filled: {
-        root: 'text-static-white',
+        root: "text-static-white",
       },
       light: {},
       lighter: {},
       stroke: {
-        root: 'ring-1 ring-inset ring-current',
+        root: "ring-1 ring-current ring-inset",
       },
     },
     color: {
@@ -59,7 +60,7 @@ export const badgeVariants = tv({
     },
     disabled: {
       true: {
-        root: 'pointer-events-none',
+        root: "pointer-events-none",
       },
     },
     square: {
@@ -69,309 +70,309 @@ export const badgeVariants = tv({
   compoundVariants: [
     //#region variant=filled
     {
-      variant: 'filled',
-      color: 'gray',
+      variant: "filled",
+      color: "gray",
       class: {
-        root: 'bg-faded-base',
+        root: "bg-faded-base",
       },
     },
     {
-      variant: 'filled',
-      color: 'blue',
+      variant: "filled",
+      color: "blue",
       class: {
-        root: 'bg-information-base',
+        root: "bg-information-base",
       },
     },
     {
-      variant: 'filled',
-      color: 'orange',
+      variant: "filled",
+      color: "orange",
       class: {
-        root: 'bg-warning-base',
+        root: "bg-warning-base",
       },
     },
     {
-      variant: 'filled',
-      color: 'red',
+      variant: "filled",
+      color: "red",
       class: {
-        root: 'bg-error-base',
+        root: "bg-error-base",
       },
     },
     {
-      variant: 'filled',
-      color: 'green',
+      variant: "filled",
+      color: "green",
       class: {
-        root: 'bg-success-base',
+        root: "bg-success-base",
       },
     },
     {
-      variant: 'filled',
-      color: 'yellow',
+      variant: "filled",
+      color: "yellow",
       class: {
-        root: 'bg-away-base',
+        root: "bg-away-base",
       },
     },
     {
-      variant: 'filled',
-      color: 'purple',
+      variant: "filled",
+      color: "purple",
       class: {
-        root: 'bg-feature-base',
+        root: "bg-feature-base",
       },
     },
     {
-      variant: 'filled',
-      color: 'sky',
+      variant: "filled",
+      color: "sky",
       class: {
-        root: 'bg-verified-base',
+        root: "bg-verified-base",
       },
     },
     {
-      variant: 'filled',
-      color: 'pink',
+      variant: "filled",
+      color: "pink",
       class: {
-        root: 'bg-highlighted-base',
+        root: "bg-highlighted-base",
       },
     },
     {
-      variant: 'filled',
-      color: 'teal',
+      variant: "filled",
+      color: "teal",
       class: {
-        root: 'bg-stable-base',
+        root: "bg-stable-base",
       },
     },
     // #endregion
 
     //#region variant=light
     {
-      variant: 'light',
-      color: 'gray',
+      variant: "light",
+      color: "gray",
       class: {
-        root: 'bg-faded-light text-faded-dark',
+        root: "bg-faded-light text-faded-dark",
       },
     },
     {
-      variant: 'light',
-      color: 'blue',
+      variant: "light",
+      color: "blue",
       class: {
-        root: 'bg-information-light text-information-dark',
+        root: "bg-information-light text-information-dark",
       },
     },
     {
-      variant: 'light',
-      color: 'orange',
+      variant: "light",
+      color: "orange",
       class: {
-        root: 'bg-warning-light text-warning-dark',
+        root: "bg-warning-light text-warning-dark",
       },
     },
     {
-      variant: 'light',
-      color: 'red',
+      variant: "light",
+      color: "red",
       class: {
-        root: 'bg-error-light text-error-dark',
+        root: "bg-error-light text-error-dark",
       },
     },
     {
-      variant: 'light',
-      color: 'green',
+      variant: "light",
+      color: "green",
       class: {
-        root: 'bg-success-light text-success-dark',
+        root: "bg-success-light text-success-dark",
       },
     },
     {
-      variant: 'light',
-      color: 'yellow',
+      variant: "light",
+      color: "yellow",
       class: {
-        root: 'bg-away-light text-away-dark',
+        root: "bg-away-light text-away-dark",
       },
     },
     {
-      variant: 'light',
-      color: 'purple',
+      variant: "light",
+      color: "purple",
       class: {
-        root: 'bg-feature-light text-feature-dark',
+        root: "bg-feature-light text-feature-dark",
       },
     },
     {
-      variant: 'light',
-      color: 'sky',
+      variant: "light",
+      color: "sky",
       class: {
-        root: 'bg-verified-light text-verified-dark',
+        root: "bg-verified-light text-verified-dark",
       },
     },
     {
-      variant: 'light',
-      color: 'pink',
+      variant: "light",
+      color: "pink",
       class: {
-        root: 'bg-highlighted-light text-highlighted-dark',
+        root: "bg-highlighted-light text-highlighted-dark",
       },
     },
     {
-      variant: 'light',
-      color: 'teal',
+      variant: "light",
+      color: "teal",
       class: {
-        root: 'bg-stable-light text-stable-dark',
+        root: "bg-stable-light text-stable-dark",
       },
     },
     //#endregion
 
     //#region variant=lighter
     {
-      variant: 'lighter',
-      color: 'gray',
+      variant: "lighter",
+      color: "gray",
       class: {
-        root: 'bg-faded-lighter text-faded-base',
+        root: "bg-faded-lighter text-faded-base",
       },
     },
     {
-      variant: 'lighter',
-      color: 'blue',
+      variant: "lighter",
+      color: "blue",
       class: {
-        root: 'bg-information-lighter text-information-base',
+        root: "bg-information-lighter text-information-base",
       },
     },
     {
-      variant: 'lighter',
-      color: 'orange',
+      variant: "lighter",
+      color: "orange",
       class: {
-        root: 'bg-warning-lighter text-warning-base',
+        root: "bg-warning-lighter text-warning-base",
       },
     },
     {
-      variant: 'lighter',
-      color: 'red',
+      variant: "lighter",
+      color: "red",
       class: {
-        root: 'bg-error-lighter text-error-base',
+        root: "bg-error-lighter text-error-base",
       },
     },
     {
-      variant: 'lighter',
-      color: 'green',
+      variant: "lighter",
+      color: "green",
       class: {
-        root: 'bg-success-lighter text-success-base',
+        root: "bg-success-lighter text-success-base",
       },
     },
     {
-      variant: 'lighter',
-      color: 'yellow',
+      variant: "lighter",
+      color: "yellow",
       class: {
-        root: 'bg-away-lighter text-away-base',
+        root: "bg-away-lighter text-away-base",
       },
     },
     {
-      variant: 'lighter',
-      color: 'purple',
+      variant: "lighter",
+      color: "purple",
       class: {
-        root: 'bg-feature-lighter text-feature-base',
+        root: "bg-feature-lighter text-feature-base",
       },
     },
     {
-      variant: 'lighter',
-      color: 'sky',
+      variant: "lighter",
+      color: "sky",
       class: {
-        root: 'bg-verified-lighter text-verified-base',
+        root: "bg-verified-lighter text-verified-base",
       },
     },
     {
-      variant: 'lighter',
-      color: 'pink',
+      variant: "lighter",
+      color: "pink",
       class: {
-        root: 'bg-highlighted-lighter text-highlighted-base',
+        root: "bg-highlighted-lighter text-highlighted-base",
       },
     },
     {
-      variant: 'lighter',
-      color: 'teal',
+      variant: "lighter",
+      color: "teal",
       class: {
-        root: 'bg-stable-lighter text-stable-base',
+        root: "bg-stable-lighter text-stable-base",
       },
     },
     //#endregion
 
     //#region variant=stroke
     {
-      variant: 'stroke',
-      color: 'gray',
+      variant: "stroke",
+      color: "gray",
       class: {
-        root: 'text-faded-base',
+        root: "text-faded-base",
       },
     },
     {
-      variant: 'stroke',
-      color: 'blue',
+      variant: "stroke",
+      color: "blue",
       class: {
-        root: 'text-information-base',
+        root: "text-information-base",
       },
     },
     {
-      variant: 'stroke',
-      color: 'orange',
+      variant: "stroke",
+      color: "orange",
       class: {
-        root: 'text-warning-base',
+        root: "text-warning-base",
       },
     },
     {
-      variant: 'stroke',
-      color: 'red',
+      variant: "stroke",
+      color: "red",
       class: {
-        root: 'text-error-base',
+        root: "text-error-base",
       },
     },
     {
-      variant: 'stroke',
-      color: 'green',
+      variant: "stroke",
+      color: "green",
       class: {
-        root: 'text-success-base',
+        root: "text-success-base",
       },
     },
     {
-      variant: 'stroke',
-      color: 'yellow',
+      variant: "stroke",
+      color: "yellow",
       class: {
-        root: 'text-away-base',
+        root: "text-away-base",
       },
     },
     {
-      variant: 'stroke',
-      color: 'purple',
+      variant: "stroke",
+      color: "purple",
       class: {
-        root: 'text-feature-base',
+        root: "text-feature-base",
       },
     },
     {
-      variant: 'stroke',
-      color: 'sky',
+      variant: "stroke",
+      color: "sky",
       class: {
-        root: 'text-verified-base',
+        root: "text-verified-base",
       },
     },
     {
-      variant: 'stroke',
-      color: 'pink',
+      variant: "stroke",
+      color: "pink",
       class: {
-        root: 'text-highlighted-base',
+        root: "text-highlighted-base",
       },
     },
     {
-      variant: 'stroke',
-      color: 'teal',
+      variant: "stroke",
+      color: "teal",
       class: {
-        root: 'text-stable-base',
+        root: "text-stable-base",
       },
     },
     //#endregion
 
     //#region square
     {
-      size: 'small',
+      size: "small",
       square: true,
       class: {
-        root: 'min-w-4 px-1',
+        root: "min-w-4 px-1",
       },
     },
     {
-      size: 'medium',
+      size: "medium",
       square: true,
       class: {
-        root: 'min-w-5 px-1',
+        root: "min-w-5 px-1",
       },
     },
     //#endregion
@@ -379,32 +380,32 @@ export const badgeVariants = tv({
     //#region disabled
     {
       disabled: true,
-      variant: ['stroke', 'filled', 'light', 'lighter'],
+      variant: ["stroke", "filled", "light", "lighter"],
       color: [
-        'red',
-        'gray',
-        'blue',
-        'orange',
-        'green',
-        'yellow',
-        'purple',
-        'sky',
-        'pink',
-        'teal',
+        "red",
+        "gray",
+        "blue",
+        "orange",
+        "green",
+        "yellow",
+        "purple",
+        "sky",
+        "pink",
+        "teal",
       ],
       class: {
         root: [
-          'ring-1 ring-inset ring-stroke-soft-200',
-          'bg-transparent text-text-disabled-300',
+          "ring-stroke-soft-200 ring-1 ring-inset",
+          "text-text-disabled-300 bg-transparent",
         ],
       },
     },
     //#endregion
   ],
   defaultVariants: {
-    variant: 'filled',
-    size: 'small',
-    color: 'gray',
+    variant: "filled",
+    size: "small",
+    color: "gray",
   },
 });
 
@@ -428,10 +429,10 @@ const BadgeRoot = React.forwardRef<HTMLDivElement, BadgeRootProps>(
       className,
       ...rest
     },
-    forwardedRef,
+    forwardedRef
   ) => {
     const uniqueId = React.useId();
-    const Component = asChild ? Slot : 'div';
+    const Component = asChild ? Slot : "div";
     const { root } = badgeVariants({ size, variant, color, disabled, square });
 
     const sharedProps: BadgeSharedProps = {
@@ -445,19 +446,19 @@ const BadgeRoot = React.forwardRef<HTMLDivElement, BadgeRootProps>(
       sharedProps,
       [BADGE_ICON_NAME, BADGE_DOT_NAME],
       uniqueId,
-      asChild,
+      asChild
     );
 
     return (
       <Component
-        ref={forwardedRef}
         className={root({ class: className })}
+        ref={forwardedRef}
         {...rest}
       >
         {extendedChildren}
       </Component>
     );
-  },
+  }
 );
 BadgeRoot.displayName = BADGE_ROOT_NAME;
 
@@ -469,7 +470,7 @@ function BadgeIcon<T extends React.ElementType>({
   as,
   ...rest
 }: PolymorphicComponentProps<T, BadgeSharedProps>) {
-  const Component = as || 'div';
+  const Component = as || "div";
   const { icon } = badgeVariants({ size, variant, color });
 
   return <Component className={icon({ class: className })} {...rest} />;
@@ -477,7 +478,7 @@ function BadgeIcon<T extends React.ElementType>({
 BadgeIcon.displayName = BADGE_ICON_NAME;
 
 type BadgeDotProps = BadgeSharedProps &
-  Omit<React.HTMLAttributes<HTMLDivElement>, 'color'>;
+  Omit<React.HTMLAttributes<HTMLDivElement>, "color">;
 
 function BadgeDot({ size, variant, color, className, ...rest }: BadgeDotProps) {
   const { dot } = badgeVariants({ size, variant, color });
@@ -486,4 +487,4 @@ function BadgeDot({ size, variant, color, className, ...rest }: BadgeDotProps) {
 }
 BadgeDot.displayName = BADGE_DOT_NAME;
 
-export { BadgeRoot as Root, BadgeIcon as Icon, BadgeDot as Dot };
+export { BadgeDot as Dot, BadgeIcon as Icon, BadgeRoot as Root };

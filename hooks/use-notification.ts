@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import type { NotificationProps } from '@/components/ui/notification';
+import * as React from "react";
+import type { NotificationProps } from "@/components/ui/notification";
 
 const NOTIFICATION_LIMIT = 1;
-const NOTIFICATION_REMOVE_DELAY = 1000000;
+const NOTIFICATION_REMOVE_DELAY = 1_000_000;
 
 type NotificationPropsWithId = NotificationProps & {
   id: string;
 };
 
 const actionTypes = {
-  ADD_NOTIFICATION: 'ADD_NOTIFICATION',
-  UPDATE_NOTIFICATION: 'UPDATE_NOTIFICATION',
-  DISMISS_NOTIFICATION: 'DISMISS_NOTIFICATION',
-  REMOVE_NOTIFICATION: 'REMOVE_NOTIFICATION',
+  ADD_NOTIFICATION: "ADD_NOTIFICATION",
+  UPDATE_NOTIFICATION: "UPDATE_NOTIFICATION",
+  DISMISS_NOTIFICATION: "DISMISS_NOTIFICATION",
+  REMOVE_NOTIFICATION: "REMOVE_NOTIFICATION",
 } as const;
 
 let count = 0;
@@ -28,20 +28,20 @@ type ActionType = typeof actionTypes;
 
 type Action =
   | {
-      type: ActionType['ADD_NOTIFICATION'];
+      type: ActionType["ADD_NOTIFICATION"];
       notification: NotificationPropsWithId;
     }
   | {
-      type: ActionType['UPDATE_NOTIFICATION'];
+      type: ActionType["UPDATE_NOTIFICATION"];
       notification: Partial<NotificationPropsWithId>;
     }
   | {
-      type: ActionType['DISMISS_NOTIFICATION'];
-      notificationId?: NotificationPropsWithId['id'];
+      type: ActionType["DISMISS_NOTIFICATION"];
+      notificationId?: NotificationPropsWithId["id"];
     }
   | {
-      type: ActionType['REMOVE_NOTIFICATION'];
-      notificationId?: NotificationPropsWithId['id'];
+      type: ActionType["REMOVE_NOTIFICATION"];
+      notificationId?: NotificationPropsWithId["id"];
     };
 
 interface State {
@@ -58,8 +58,8 @@ const addToRemoveQueue = (notificationId: string) => {
   const timeout = setTimeout(() => {
     notificationTimeouts.delete(notificationId);
     dispatch({
-      type: 'REMOVE_NOTIFICATION',
-      notificationId: notificationId,
+      type: "REMOVE_NOTIFICATION",
+      notificationId,
     });
   }, NOTIFICATION_REMOVE_DELAY);
 
@@ -68,34 +68,32 @@ const addToRemoveQueue = (notificationId: string) => {
 
 export const reducer = (state: State, action: Action): State => {
   switch (action.type) {
-    case 'ADD_NOTIFICATION':
+    case "ADD_NOTIFICATION":
       return {
         ...state,
         notifications: [action.notification, ...state.notifications].slice(
           0,
-          NOTIFICATION_LIMIT,
+          NOTIFICATION_LIMIT
         ),
       };
 
-    case 'UPDATE_NOTIFICATION':
+    case "UPDATE_NOTIFICATION":
       return {
         ...state,
         notifications: state.notifications.map((t) =>
-          t.id === action.notification.id
-            ? { ...t, ...action.notification }
-            : t,
+          t.id === action.notification.id ? { ...t, ...action.notification } : t
         ),
       };
 
-    case 'DISMISS_NOTIFICATION': {
+    case "DISMISS_NOTIFICATION": {
       const { notificationId } = action;
 
       if (notificationId) {
         addToRemoveQueue(notificationId);
       } else {
-        state.notifications.forEach((notification) => {
-          addToRemoveQueue(notification.id);
-        });
+        for (const item of state.notifications) {
+          addToRemoveQueue(item.id);
+        }
       }
 
       return {
@@ -106,11 +104,11 @@ export const reducer = (state: State, action: Action): State => {
                 ...t,
                 open: false,
               }
-            : t,
+            : t
         ),
       };
     }
-    case 'REMOVE_NOTIFICATION':
+    case "REMOVE_NOTIFICATION":
       if (action.notificationId === undefined) {
         return {
           ...state,
@@ -120,9 +118,11 @@ export const reducer = (state: State, action: Action): State => {
       return {
         ...state,
         notifications: state.notifications.filter(
-          (t) => t.id !== action.notificationId,
+          (t) => t.id !== action.notificationId
         ),
       };
+    default:
+      return state;
   }
 };
 
@@ -131,47 +131,49 @@ const listeners: Array<(state: State) => void> = [];
 let memoryState: State = { notifications: [] };
 
 function dispatch(action: Action) {
-  if (action.type === 'ADD_NOTIFICATION') {
+  if (action.type === "ADD_NOTIFICATION") {
     const notificationExists = memoryState.notifications.some(
-      (t) => t.id === action.notification.id,
+      (t) => t.id === action.notification.id
     );
     if (notificationExists) {
       return;
     }
   }
   memoryState = reducer(memoryState, action);
-  listeners.forEach((listener) => {
+  for (const listener of listeners) {
     listener(memoryState);
-  });
+  }
 }
 
-type Notification = Omit<NotificationPropsWithId, 'id'>;
+type Notification = Omit<NotificationPropsWithId, "id">;
 
 function notification({ ...props }: Notification & { id?: string }) {
-  const id = props?.id || genId();
+  const id = props.id || genId();
 
-  const update = (props: Notification) =>
+  const update = (nextProps: Notification) =>
     dispatch({
-      type: 'UPDATE_NOTIFICATION',
-      notification: { ...props, id },
+      type: "UPDATE_NOTIFICATION",
+      notification: { ...nextProps, id },
     });
   const dismiss = () =>
-    dispatch({ type: 'DISMISS_NOTIFICATION', notificationId: id });
+    dispatch({ type: "DISMISS_NOTIFICATION", notificationId: id });
 
   dispatch({
-    type: 'ADD_NOTIFICATION',
+    type: "ADD_NOTIFICATION",
     notification: {
       ...props,
       id,
       open: true,
       onOpenChange: (open: boolean) => {
-        if (!open) dismiss();
+        if (!open) {
+          dismiss();
+        }
       },
     },
   });
 
   return {
-    id: id,
+    id,
     dismiss,
     update,
   };
@@ -188,13 +190,13 @@ function useNotification() {
         listeners.splice(index, 1);
       }
     };
-  }, [state]);
+  }, []);
 
   return {
     ...state,
     notification,
     dismiss: (notificationId?: string) =>
-      dispatch({ type: 'DISMISS_NOTIFICATION', notificationId }),
+      dispatch({ type: "DISMISS_NOTIFICATION", notificationId }),
   };
 }
 

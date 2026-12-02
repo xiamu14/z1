@@ -1,12 +1,14 @@
-import clsx, { type ClassValue } from 'clsx';
-export { type ClassValue } from 'clsx';
-import { extendTailwindMerge } from 'tailwind-merge';
-import { shadows, texts, borderRadii } from '@/tailwind.config';
+import type { ClassValue } from "clsx";
+import clsx from "clsx";
+import { extendTailwindMerge } from "tailwind-merge";
+import { borderRadii, shadows, texts } from "@/tailwind.config";
+
+export type { ClassValue } from "clsx";
 
 export const twMergeConfig = {
   extend: {
     classGroups: {
-      'font-size': [
+      "font-size": [
         {
           text: Object.keys(texts),
         },

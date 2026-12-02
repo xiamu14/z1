@@ -1,17 +1,18 @@
 // AlignUI HorizontalStepper v0.0.0
 
-import * as React from 'react';
-import { tv, type VariantProps } from '@/utils/tv';
-import type { PolymorphicComponentProps } from '@/utils/polymorphic';
-import { recursiveCloneChildren } from '@/utils/recursive-clone-children';
-import { cn } from '@/utils/cn';
-import { RiArrowRightSLine } from '@remixicon/react';
-import { Slot } from '@radix-ui/react-slot';
+import { Slot } from "@radix-ui/react-slot";
+import { RiArrowRightSLine } from "@remixicon/react";
+import * as React from "react";
+import { cn } from "@/utils/cn";
+import type { PolymorphicComponentProps } from "@/utils/polymorphic";
+import { recursiveCloneChildren } from "@/utils/recursive-clone-children";
+import type { VariantProps } from "@/utils/tv";
+import { tv } from "@/utils/tv";
 
-const HORIZONTAL_STEPPER_ROOT_NAME = 'HorizontalStepperRoot';
-const HORIZONTAL_STEPPER_SEPARATOR_NAME = 'HorizontalStepperSeparator';
-const HORIZONTAL_STEPPER_ITEM_NAME = 'HorizontalStepperItem';
-const HORIZONTAL_STEPPER_ITEM_INDICATOR_NAME = 'HorizontalStepperItemIndicator';
+const HORIZONTAL_STEPPER_ROOT_NAME = "HorizontalStepperRoot";
+const HORIZONTAL_STEPPER_SEPARATOR_NAME = "HorizontalStepperSeparator";
+const HORIZONTAL_STEPPER_ITEM_NAME = "HorizontalStepperItem";
+const HORIZONTAL_STEPPER_ITEM_INDICATOR_NAME = "HorizontalStepperItemIndicator";
 
 function HorizontalStepperRoot({
   asChild,
@@ -21,11 +22,11 @@ function HorizontalStepperRoot({
 }: React.HTMLAttributes<HTMLDivElement> & {
   asChild?: boolean;
 }) {
-  const Component = asChild ? Slot : 'div';
+  const Component = asChild ? Slot : "div";
 
   return (
     <Component
-      className={cn('flex flex-wrap justify-center gap-4', className)}
+      className={cn("flex flex-wrap justify-center gap-4", className)}
       {...rest}
     >
       {children}
@@ -43,7 +44,7 @@ function HorizontalStepperSeparatorIcon<T extends React.ElementType>({
 
   return (
     <Component
-      className={cn('size-5 shrink-0 text-text-soft-400', className)}
+      className={cn("text-text-soft-400 size-5 shrink-0", className)}
       {...rest}
     />
   );
@@ -54,32 +55,32 @@ const horizontalStepperItemVariants = tv({
   slots: {
     root: [
       // base
-      'flex items-center gap-2 text-paragraph-sm',
+      "text-paragraph-sm flex items-center gap-2",
     ],
     indicator: [
       // base
-      'flex size-5 shrink-0 items-center justify-center rounded-full text-label-xs',
+      "text-label-xs flex size-5 shrink-0 items-center justify-center rounded-full",
     ],
   },
   variants: {
     state: {
       completed: {
-        root: 'text-text-strong-950',
-        indicator: 'bg-success-base text-static-white',
+        root: "text-text-strong-950",
+        indicator: "bg-success-base text-static-white",
       },
       active: {
-        root: 'text-text-strong-950',
-        indicator: 'bg-primary-base text-static-white',
+        root: "text-text-strong-950",
+        indicator: "bg-primary-base text-static-white",
       },
       default: {
-        root: 'text-text-sub-600',
+        root: "text-text-sub-600",
         indicator:
-          'bg-bg-white-0 text-text-sub-600 ring-1 ring-inset ring-stroke-soft-200',
+          "bg-bg-white-0 text-text-sub-600 ring-stroke-soft-200 ring-1 ring-inset",
       },
     },
   },
   defaultVariants: {
-    state: 'default',
+    state: "default",
   },
 });
 
@@ -98,7 +99,7 @@ const HorizontalStepperItem = React.forwardRef<
   HorizontalStepperItemProps
 >(({ asChild, children, state, className, ...rest }, forwardedRef) => {
   const uniqueId = React.useId();
-  const Component = asChild ? Slot : 'button';
+  const Component = asChild ? Slot : "button";
   const { root } = horizontalStepperItemVariants({ state });
 
   const sharedProps: HorizontalStepperItemSharedProps = {
@@ -110,13 +111,13 @@ const HorizontalStepperItem = React.forwardRef<
     sharedProps,
     [HORIZONTAL_STEPPER_ITEM_INDICATOR_NAME],
     uniqueId,
-    asChild,
+    asChild
   );
 
   return (
     <Component
-      ref={forwardedRef}
       className={root({ class: className })}
+      ref={forwardedRef}
       {...rest}
     >
       {extendedChildren}
@@ -133,13 +134,18 @@ function HorizontalStepperItemIndicator({
 }: React.HTMLAttributes<HTMLDivElement> & HorizontalStepperItemSharedProps) {
   const { indicator } = horizontalStepperItemVariants({ state });
 
-  if (state === 'completed') {
+  if (state === "completed") {
     return (
       <div className={indicator({ class: className })} {...rest}>
-        <svg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg' fill='none'>
+        <svg
+          aria-hidden="true"
+          fill="none"
+          viewBox="0 0 20 20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <path
-            fill='currentColor'
-            d='M15.1 7.453 8.726 13.82 4.9 10l1.275-1.274 2.55 2.548 5.1-5.094L15.1 7.453Z'
+            d="M15.1 7.453 8.726 13.82 4.9 10l1.275-1.274 2.55 2.548 5.1-5.094L15.1 7.453Z"
+            fill="currentColor"
           />
         </svg>
       </div>
@@ -156,8 +162,8 @@ HorizontalStepperItemIndicator.displayName =
   HORIZONTAL_STEPPER_ITEM_INDICATOR_NAME;
 
 export {
-  HorizontalStepperRoot as Root,
-  HorizontalStepperSeparatorIcon as SeparatorIcon,
   HorizontalStepperItem as Item,
   HorizontalStepperItemIndicator as ItemIndicator,
+  HorizontalStepperRoot as Root,
+  HorizontalStepperSeparatorIcon as SeparatorIcon,
 };

@@ -1,42 +1,43 @@
 // AlignUI AvatarGroupCompact v0.0.0
 
-import * as React from 'react';
-import { tv, type VariantProps } from '@/utils/tv';
-import { recursiveCloneChildren } from '@/utils/recursive-clone-children';
-import { AVATAR_ROOT_NAME } from '@/components/ui/avatar';
+import * as React from "react";
+import { AVATAR_ROOT_NAME } from "@/components/ui/avatar";
+import { recursiveCloneChildren } from "@/utils/recursive-clone-children";
+import type { VariantProps } from "@/utils/tv";
+import { tv } from "@/utils/tv";
 
-const AVATAR_GROUP_COMPACT_ROOT_NAME = 'AvatarGroupCompactRoot';
-const AVATAR_GROUP_COMPACT_STACK_NAME = 'AvatarGroupCompactStack';
-const AVATAR_GROUP_COMPACT_OVERFLOW_NAME = 'AvatarGroupCompactOverflow';
+const AVATAR_GROUP_COMPACT_ROOT_NAME = "AvatarGroupCompactRoot";
+const AVATAR_GROUP_COMPACT_STACK_NAME = "AvatarGroupCompactStack";
+const AVATAR_GROUP_COMPACT_OVERFLOW_NAME = "AvatarGroupCompactOverflow";
 
 export const avatarGroupCompactVariants = tv({
   slots: {
-    root: 'flex w-max items-center rounded-full bg-bg-white-0 p-0.5 shadow-regular-xs',
-    stack: 'flex -space-x-0.5 *:ring-2 *:ring-stroke-white-0',
-    overflow: 'text-text-sub-600',
+    root: "bg-bg-white-0 shadow-regular-xs flex w-max items-center rounded-full p-0.5",
+    stack: "*:ring-stroke-white-0 flex -space-x-0.5 *:ring-2",
+    overflow: "text-text-sub-600",
   },
   variants: {
     variant: {
       default: {},
       stroke: {
-        root: 'ring-1 ring-stroke-soft-200',
+        root: "ring-stroke-soft-200 ring-1",
       },
     },
     size: {
-      '40': {
-        overflow: 'px-2.5 text-paragraph-md',
+      "40": {
+        overflow: "text-paragraph-md px-2.5",
       },
-      '32': {
-        overflow: 'px-2 text-paragraph-sm',
+      "32": {
+        overflow: "text-paragraph-sm px-2",
       },
-      '24': {
-        overflow: 'px-1.5 text-paragraph-xs',
+      "24": {
+        overflow: "text-paragraph-xs px-1.5",
       },
     },
   },
   defaultVariants: {
-    size: '40',
-    variant: 'default',
+    size: "40",
+    variant: "default",
   },
 });
 
@@ -51,7 +52,7 @@ type AvatarGroupCompactRootProps = VariantProps<
 
 function AvatarGroupCompactRoot({
   children,
-  size = '40',
+  size = "40",
   variant,
   className,
   ...rest
@@ -67,7 +68,7 @@ function AvatarGroupCompactRoot({
     children as React.ReactElement[],
     sharedProps,
     [AVATAR_ROOT_NAME, AVATAR_GROUP_COMPACT_OVERFLOW_NAME],
-    uniqueId,
+    uniqueId
   );
 
   return (
@@ -110,7 +111,7 @@ function AvatarGroupCompactOverflow({
 AvatarGroupCompactOverflow.displayName = AVATAR_GROUP_COMPACT_OVERFLOW_NAME;
 
 export {
+  AvatarGroupCompactOverflow as Overflow,
   AvatarGroupCompactRoot as Root,
   AvatarGroupCompactStack as Stack,
-  AvatarGroupCompactOverflow as Overflow,
 };

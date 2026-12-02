@@ -1,10 +1,10 @@
 // AlignUI Label v0.0.0
 
-'use client';
+"use client";
 
-import * as React from 'react';
-import * as LabelPrimitives from '@radix-ui/react-label';
-import { cn } from '@/utils/cn';
+import * as LabelPrimitives from "@radix-ui/react-label";
+import * as React from "react";
+import { cn } from "@/utils/cn";
 
 const LabelRoot = React.forwardRef<
   React.ComponentRef<typeof LabelPrimitives.Root>,
@@ -14,20 +14,20 @@ const LabelRoot = React.forwardRef<
 >(({ className, disabled, ...rest }, forwardedRef) => {
   return (
     <LabelPrimitives.Root
-      ref={forwardedRef}
-      className={cn(
-        'group cursor-pointer text-label-sm text-text-strong-950',
-        'flex items-center gap-px',
-        // disabled
-        'aria-disabled:text-text-disabled-300',
-        className,
-      )}
       aria-disabled={disabled}
+      className={cn(
+        "group text-label-sm text-text-strong-950 cursor-pointer",
+        "flex items-center gap-px",
+        // disabled
+        "aria-disabled:text-text-disabled-300",
+        className
+      )}
+      ref={forwardedRef}
       {...rest}
     />
   );
 });
-LabelRoot.displayName = 'LabelRoot';
+LabelRoot.displayName = "LabelRoot";
 
 function LabelAsterisk({
   className,
@@ -37,14 +37,14 @@ function LabelAsterisk({
   return (
     <span
       className={cn(
-        'text-primary-base',
+        "text-primary-base",
         // disabled
-        'group-aria-disabled:text-text-disabled-300',
-        className,
+        "group-aria-disabled:text-text-disabled-300",
+        className
       )}
       {...rest}
     >
-      {children || '*'}
+      {children || "*"}
     </span>
   );
 }
@@ -57,10 +57,10 @@ function LabelSub({
   return (
     <span
       className={cn(
-        'text-paragraph-sm text-text-sub-600',
+        "text-paragraph-sm text-text-sub-600",
         // disabled
-        'group-aria-disabled:text-text-disabled-300',
-        className,
+        "group-aria-disabled:text-text-disabled-300",
+        className
       )}
       {...rest}
     >
@@ -69,4 +69,4 @@ function LabelSub({
   );
 }
 
-export { LabelRoot as Root, LabelAsterisk as Asterisk, LabelSub as Sub };
+export { LabelAsterisk as Asterisk, LabelRoot as Root, LabelSub as Sub };

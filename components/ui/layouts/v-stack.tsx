@@ -1,6 +1,6 @@
-import { cn } from '@/utils/cn';
-import { CSSProperties } from 'react';
-import { ClassNameValue } from 'tailwind-merge';
+import type { CSSProperties } from "react";
+import type { ClassNameValue } from "tailwind-merge";
+import { cn } from "@/utils/cn";
 
 export function VStack({
   children,
@@ -12,7 +12,7 @@ export function VStack({
   style?: CSSProperties;
 }) {
   return (
-    <div className={cn('flex flex-col', className)} style={style}>
+    <div className={cn("flex flex-col", className)} style={style}>
       {children}
     </div>
   );
